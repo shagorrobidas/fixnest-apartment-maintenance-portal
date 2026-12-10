@@ -4,9 +4,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const add = editor.querySelector('[data-faq-add]');
     const update = () => {
       add.hidden = rows.children.length >= Number(editor.dataset.limit);
-      rows.querySelectorAll('[data-faq-remove]').forEach(button => button.hidden = false);
+      rows.querySelectorAll('[data-faq-remove]').forEach((button) => {
+        button.hidden = false;
+      });
     };
-    editor.addEventListener('click', event => {
+
+    editor.addEventListener('click', (event) => {
       if (event.target === add) {
         rows.append(editor.querySelector('template').content.cloneNode(true));
         rows.lastElementChild.querySelector('input').focus();
@@ -16,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       update();
     });
+
     update();
   }
 });
