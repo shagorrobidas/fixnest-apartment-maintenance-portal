@@ -671,7 +671,9 @@ class PortalTests(TestCase):
         ]:
             self.login(person)
             self.assertContains(self.client.get(reverse("dashboard")), phrase)
-        self.assertContains(self.client.get("/reports/"), "Maintenance reports")
+        reports_response = self.client.get("/reports/")
+        self.assertContains(reports_response, "Maintenance reports")
+        self.assertContains(reports_response, "data-print-report")
         self.assertContains(self.client.get("/people/"), "resident")
 
     def test_notifications_and_info_request(self):
