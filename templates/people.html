@@ -1,59 +1,75 @@
 {% extends 'base.html' %}
-{% block content %}<span class="kicker">{{ site_copy.people.access_management }}</span>
-<div class="section-head">
-  <h1>{{ site_copy.people.people }}</h1>
-  {% include 'person_add_links.html' %}
-</div>
-<div class="panel flush scroll">
-  <table class="record-table" role="table">
-    <thead>
-      <tr>
-        <th>{{ site_copy.people.name }}</th>
-        <th>{{ site_copy.people.role }}</th>
-        <th>{{ site_copy.people.building_access }}</th>
-        <th>{{ site_copy.people.account }}</th>
-        <th>{{ site_copy.people.actions }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for p in people %}
+{% block content %}
+  <span class="kicker">{{ site_copy.people.access_management }}</span>
+  <div class="section-head">
+    <h1>{{ site_copy.people.people }}</h1>
+    {% include 'person_add_links.html' %}
+  </div>
+  <div class="panel flush scroll">
+    <table class="record-table" role="table">
+      <thead>
         <tr>
-          <td data-label="{{ site_copy.people.name }}">
-            <div class="cell-value"><a href="{% url 'person_profile' p.pk %}">{{ p }}</a><small>{{ p.email }}</small>
-            </div>
-          </td>
-          <td data-label="{{ site_copy.people.role }}">
-            <div class="cell-value">{% interface_label p.get_role_display %}<small>{{ p.specialty }}</small>
-            </div>
-          </td>
-          <td data-label="{{ site_copy.people.building_access }}">
-            <div class="cell-value">{% for b in p.buildings.all %}{{ b }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
-          </td>
-          <td data-label="{{ site_copy.people.account }}">
-            <div class="cell-value">{% if not p.is_active %}{{ site_copy.people.disabled }}{% elif p.has_usable_password and not p.must_change_password %}{{ site_copy.people.active }}{% else %}{{ site_copy.people.invite_pending }}{% endif %}</div>
-          </td>
-          <td data-label="{{ site_copy.people.actions }}">
-            <div class="cell-value">
-              <div class="actions">
-                {% if p.is_active and not p.has_usable_password or p.is_active and p.must_change_password %}
-                  <form method="post"
-                        action="{% url 'person_action' p.pk 'resend' %}">{% csrf_token %}<button class="text">{{ site_copy.people.resend_invite }}</button>
-                  </form>
-                {% endif %}
-                <form method="post"
-                      action="{% if p.is_active %}{% url 'person_action' p.pk 'disable' %}{% else %}{% url 'person_action' p.pk 'enable' %}{% endif %}">{% csrf_token %}<button class="text">{% if p.is_active %}{{ site_copy.people.disable }}{% else %}{{ site_copy.people.enable }}{% endif %}</button>
-                </form>
+          <th>{{ site_copy.people.name }}</th>
+          <th>{{ site_copy.people.role }}</th>
+          <th>{{ site_copy.people.building_access }}</th>
+          <th>{{ site_copy.people.account }}</th>
+          <th>{{ site_copy.people.actions }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in people %}
+          <tr>
+            <td data-label="{{ site_copy.people.name }}">
+              <div class="cell-value">
+                <a href="{% url 'person_profile' p.pk %}">{{ p }}</a>
+                <small>{{ p.email }}</small>
               </div>
-            </div>
-          </td>
-        </tr>
-      {% empty %}
-        <tr>
-          <td colspan="5" class="empty">{{ site_copy.people.no_people_found }}</td>
-        </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-  {% include 'paging.html' %}
-</div>
+            </td>
+            <td data-label="{{ site_copy.people.role }}">
+              <div class="cell-value">
+                {% interface_label p.get_role_display %}
+                <small>{{ p.specialty }}</small>
+              </div>
+            </td>
+            <td data-label="{{ site_copy.people.building_access }}">
+              <div class="cell-value">{% for b in p.buildings.all %}{{ b }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+            </td>
+            <td data-label="{{ site_copy.people.account }}">
+              <div class="cell-value">
+                {% if not p.is_active %}
+                  {{ site_copy.people.disabled }}
+                {% elif p.has_usable_password and not p.must_change_password %}
+                  {{ site_copy.people.active }}
+                {% else %}
+                  {{ site_copy.people.invite_pending }}
+                {% endif %}
+              </div>
+            </td>
+            <td data-label="{{ site_copy.people.actions }}">
+              <div class="cell-value">
+                <div class="actions">
+                  {% if p.is_active and not p.has_usable_password or p.is_active and p.must_change_password %}
+                    <form method="post" action="{% url 'person_action' p.pk 'resend' %}">
+                      {% csrf_token %}
+                      <button class="text">{{ site_copy.people.resend_invite }}</button>
+                    </form>
+                  {% endif %}
+                  <form method="post"
+                        action="{% if p.is_active %}{% url 'person_action' p.pk 'disable' %}{% else %}{% url 'person_action' p.pk 'enable' %}{% endif %}">
+                    {% csrf_token %}
+                    <button class="text">{% if p.is_active %}{{ site_copy.people.disable }}{% else %}{{ site_copy.people.enable }}{% endif %}</button>
+                  </form>
+                </div>
+              </div>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5" class="empty">{{ site_copy.people.no_people_found }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% include 'paging.html' %}
+  </div>
 {% endblock %}

@@ -22,145 +22,153 @@
           {% if profile.portrait %}
             <img src="{{ portrait_url }}"
                  alt="{{ site_copy.person_profile.profile_photo_of }} {{ person }}">
-{% else %}<span aria-hidden="true">{{ person.first_name|default:person.username|first|upper }}{{ person.last_name|first|upper }}</span>{% endif %}
-  </div>
-  <div class="identity-copy">
-    <div class="profile-context">{% if own_profile %}{{ site_copy.person_profile.my_profile }}{% else %}{{ site_copy.person_profile.person_profile }}{% endif %}</div>
-    <h1>{{ person }}</h1>
-    <div class="identity-meta"><span>{% interface_label person.get_role_display %}</span><small>{{ site_copy.person_profile.joined }} {{ person.date_joined|date:"M Y" }}</small></div>
-  </div>
-  {% if own_profile %}<a class="button identity-edit"
-                         href="{% url 'edit_my_profile' %}">{{ site_copy.person_profile.edit_profile }} <span aria-hidden="true">↗</span></a>{% endif %}
-  </div>
-  </header>
-  <div class="profile-columns">
-    <div class="profile-stack">
-      <section class="profile-card">
-        <h2>{{ site_copy.person_profile.contact_details }}</h2>
-        <dl class="profile-data">
-          <div>
-            <dt>{{ site_copy.person_profile.email_address }}</dt>
-            <dd>
-              {{ person.email }}
-            </dd>
+          {% else %}<span aria-hidden="true">{{ person.first_name|default:person.username|first|upper }}{{ person.last_name|first|upper }}</span>{% endif %}
+        </div>
+        <div class="identity-copy">
+          <div class="profile-context">{% if own_profile %}{{ site_copy.person_profile.my_profile }}{% else %}{{ site_copy.person_profile.person_profile }}{% endif %}</div>
+          <h1>{{ person }}</h1>
+          <div class="identity-meta">
+            <span>{% interface_label person.get_role_display %}</span>
+            <small>{{ site_copy.person_profile.joined }} {{ person.date_joined|date:"M Y" }}</small>
           </div>
-          <div>
-            <dt>{{ site_copy.person_profile.phone_number }}</dt>
-            <dd>
-              {{ profile.phone|default:site_copy.person_profile.not_added }}
-            </dd>
-          </div>
-          <div>
-            <dt>{{ site_copy.person_profile.emergency_contact }}</dt>
-            <dd>
-              {{ profile.emergency_name|default:site_copy.person_profile.not_added }}
-            </dd>
-          </div>
-          <div>
-            <dt>{{ site_copy.person_profile.emergency_phone }}</dt>
-            <dd>
-              {{ profile.emergency_phone|default:site_copy.person_profile.not_added }}
-            </dd>
-          </div>
-        </dl>
-      </section>
-      <section class="profile-card">
-        <h2>{% if person.role == 'resident' %}{{ site_copy.person_profile.home_household }}{% elif person.role == 'technician' %}{{ site_copy.person_profile.work_details }}{% else %}{{ site_copy.person_profile.managed_properties }}{% endif %}</h2>
-        <dl class="profile-data">
-          <div>
-            <dt>{{ site_copy.person_profile.building_access }}</dt>
-            <dd>
-              {{ person.buildings.all|join:", "|default:site_copy.person_profile.no_buildings_assigned }}
-            </dd>
-          </div>
-          {% if person.role == 'resident' %}
-            <div>
-              <dt>{{ site_copy.person_profile.current_unit }}</dt>
-              <dd>
-                {{ occupancy.unit.number|default:site_copy.person_profile.not_assigned }}
-              </dd>
-            </div>
-            <div>
-              <dt>{{ site_copy.person_profile.present_address }}</dt>
-              <dd>
-                {{ profile.present_address|default:site_copy.person_profile.not_added|linebreaksbr }}
-              </dd>
-            </div>
-            <div>
-              <dt>{{ site_copy.person_profile.permanent_address }}</dt>
-              <dd>
-                {{ profile.permanent_address|default:site_copy.person_profile.not_added|linebreaksbr }}
-              </dd>
-            </div>
-            <div>
-              <dt>{{ site_copy.person_profile.household_members }}</dt>
-              <dd>
-                {{ profile.household_size|default:site_copy.person_profile.not_added }}
-              </dd>
-            </div>
-          {% elif person.role == 'technician' %}
-            <div>
-              <dt>{{ site_copy.person_profile.areas_of_expertise }}</dt>
-              <dd>
-                {{ person.specialty|default:site_copy.person_profile.not_added }}
-              </dd>
-            </div>
-            <div><dt>{{ site_copy.person_profile.years_of_experience }}</dt><dd>{% if profile.experience_years != None %}{{ profile.experience_years }}{% else %}{{ site_copy.person_profile.not_added }}{% endif %}</dd></div>
-          {% endif %}
-        </dl>
-      </section>
-    </div>
-    <div class="profile-stack">
-      {% if person.role != 'manager' or document_requests or request_form %}
-        <section class="profile-card request-card">
-          <h2>{{ site_copy.person_profile.document_requests }}</h2>
-          {% for item in document_requests %}
-            <div class="profile-request">
-              <div class="request-title">
-                <strong>{% interface_label item.get_item_display %}</strong>
-                {% if item.submitted_at %}<span class="badge resolved">{{ site_copy.person_profile.submitted }}</span>{% else %}<span class="badge high">{{ site_copy.person_profile.pending }}</span>{% endif %}
-              </div>
-              <small>{{ site_copy.person_profile.requested }} {{ item.created_at|date:"d M Y" }}{% if item.requested_by %} {{ site_copy.person_profile.by }} {{ item.requested_by }}{% endif %}</small>
-              {% if item.note %}<p>{{ item.note }}</p>{% endif %}
-              {% if item.submitted_at %}<small>{{ site_copy.person_profile.submitted }} {{ item.submitted_at|date:"d M Y" }}</small>
-          {% elif own_profile %}<a href="{% url 'edit_my_profile' %}#id_{% if item.item == 'portrait' %}portrait_upload{% elif item.item == 'document_photo' %}document_upload{% else %}document_number{% endif %}">{{ site_copy.person_profile.provide_requested_item }}</a>{% endif %}
-            </div>
-      {% empty %}<p class="muted">{{ site_copy.person_profile.no_document_requests }}</p>{% endfor %}
-      {% if request_form and person.is_active %}
-        {% if request_form.fields.item.choices %}
-          <form class="person-form"
-                method="post"
-                action="{% url 'request_document' person.pk %}">
-            {% csrf_token %}{{ request_form.as_p }}<button class="button">{{ site_copy.person_profile.request_document }}</button>
-          </form>
-      {% elif not document_requests %}<p>{{ site_copy.person_profile.all_profile_documents_are_on_file }}</p>{% endif %}
-    {% endif %}
-        </section>
-      {% endif %}
-      {% if person.role != 'manager' or profile.document_type %}
+        </div>
+        {% if own_profile %}
+          <a class="button identity-edit" href="{% url 'edit_my_profile' %}">{{ site_copy.person_profile.edit_profile }} <span aria-hidden="true">↗</span></a>
+        {% endif %}
+      </div>
+    </header>
+    <div class="profile-columns">
+      <div class="profile-stack">
         <section class="profile-card">
-          <h2>{{ site_copy.person_profile.identification }}</h2>
-          {% if profile.document_type %}
-            <dl class="profile-data"><div><dt>{% interface_label profile.get_document_type_display %}</dt><dd>{{ profile.document_number|default:site_copy.person_profile.number_not_added }}</dd></div></dl>
-            {% if profile.document_photo %}<a class="profile-file"
-                                              href="{{ document_url }}">{{ site_copy.person_profile.view_document_photo }}</a>{% endif %}
-      {% else %}<p class="muted">{{ site_copy.person_profile.no_identification_on_file }}</p>{% endif %}
-        </section>
-      {% elif own_profile %}
-        <section class="profile-card">
-          <h2>{{ site_copy.person_profile.account_access }}</h2>
+          <h2>{{ site_copy.person_profile.contact_details }}</h2>
           <dl class="profile-data">
             <div>
-              <dt>{{ site_copy.person_profile.username }}</dt>
-              <dd>
-                {{ person.username }}
-              </dd>
+              <dt>{{ site_copy.person_profile.email_address }}</dt>
+              <dd>{{ person.email }}</dd>
+            </div>
+            <div>
+              <dt>{{ site_copy.person_profile.phone_number }}</dt>
+              <dd>{{ profile.phone|default:site_copy.person_profile.not_added }}</dd>
+            </div>
+            <div>
+              <dt>{{ site_copy.person_profile.emergency_contact }}</dt>
+              <dd>{{ profile.emergency_name|default:site_copy.person_profile.not_added }}</dd>
+            </div>
+            <div>
+              <dt>{{ site_copy.person_profile.emergency_phone }}</dt>
+              <dd>{{ profile.emergency_phone|default:site_copy.person_profile.not_added }}</dd>
             </div>
           </dl>
-          <a class="profile-file" href="{% url 'password_change' %}">{{ site_copy.person_profile.change_password }}</a>
         </section>
-      {% endif %}
+        <section class="profile-card">
+          <h2>{% if person.role == 'resident' %}{{ site_copy.person_profile.home_household }}{% elif person.role == 'technician' %}{{ site_copy.person_profile.work_details }}{% else %}{{ site_copy.person_profile.managed_properties }}{% endif %}</h2>
+          <dl class="profile-data">
+            <div>
+              <dt>{{ site_copy.person_profile.building_access }}</dt>
+              <dd>{{ person.buildings.all|join:", "|default:site_copy.person_profile.no_buildings_assigned }}</dd>
+            </div>
+            {% if person.role == 'resident' %}
+              <div>
+                <dt>{{ site_copy.person_profile.current_unit }}</dt>
+                <dd>{{ occupancy.unit.number|default:site_copy.person_profile.not_assigned }}</dd>
+              </div>
+              <div>
+                <dt>{{ site_copy.person_profile.present_address }}</dt>
+                <dd>{{ profile.present_address|default:site_copy.person_profile.not_added|linebreaksbr }}</dd>
+              </div>
+              <div>
+                <dt>{{ site_copy.person_profile.permanent_address }}</dt>
+                <dd>{{ profile.permanent_address|default:site_copy.person_profile.not_added|linebreaksbr }}</dd>
+              </div>
+              <div>
+                <dt>{{ site_copy.person_profile.household_members }}</dt>
+                <dd>{{ profile.household_size|default:site_copy.person_profile.not_added }}</dd>
+              </div>
+            {% elif person.role == 'technician' %}
+              <div>
+                <dt>{{ site_copy.person_profile.areas_of_expertise }}</dt>
+                <dd>{{ person.specialty|default:site_copy.person_profile.not_added }}</dd>
+              </div>
+              <div>
+                <dt>{{ site_copy.person_profile.years_of_experience }}</dt>
+                <dd>{% if profile.experience_years != None %}{{ profile.experience_years }}{% else %}{{ site_copy.person_profile.not_added }}{% endif %}</dd>
+              </div>
+            {% endif %}
+          </dl>
+        </section>
+      </div>
+      <div class="profile-stack">
+        {% if person.role != 'manager' or document_requests or request_form %}
+          <section class="profile-card request-card">
+            <h2>{{ site_copy.person_profile.document_requests }}</h2>
+            {% for item in document_requests %}
+              <div class="profile-request">
+                <div class="request-title">
+                  <strong>{% interface_label item.get_item_display %}</strong>
+                  {% if item.submitted_at %}
+                    <span class="badge resolved">{{ site_copy.person_profile.submitted }}</span>
+                  {% else %}
+                    <span class="badge high">{{ site_copy.person_profile.pending }}</span>
+                  {% endif %}
+                </div>
+                <small>{{ site_copy.person_profile.requested }} {{ item.created_at|date:"d M Y" }}{% if item.requested_by %} {{ site_copy.person_profile.by }} {{ item.requested_by }}{% endif %}</small>
+                {% if item.note %}
+                  <p>{{ item.note }}</p>
+                {% endif %}
+                {% if item.submitted_at %}
+                  <small>{{ site_copy.person_profile.submitted }} {{ item.submitted_at|date:"d M Y" }}</small>
+                {% elif own_profile %}
+                  <a href="{% url 'edit_my_profile' %}#id_{% if item.item == 'portrait' %}portrait_upload{% elif item.item == 'document_photo' %}document_upload{% else %}document_number{% endif %}">{{ site_copy.person_profile.provide_requested_item }}</a>
+                {% endif %}
+              </div>
+            {% empty %}
+              <p class="muted">{{ site_copy.person_profile.no_document_requests }}</p>
+            {% endfor %}
+            {% if request_form and person.is_active %}
+              {% if request_form.fields.item.choices %}
+                <form class="person-form"
+                      method="post"
+                      action="{% url 'request_document' person.pk %}">
+                  {% csrf_token %}
+                  {{ request_form.as_p }}
+                  <button class="button">{{ site_copy.person_profile.request_document }}</button>
+                </form>
+              {% elif not document_requests %}
+                <p>{{ site_copy.person_profile.all_profile_documents_are_on_file }}</p>
+              {% endif %}
+            {% endif %}
+          </section>
+        {% endif %}
+        {% if person.role != 'manager' or profile.document_type %}
+          <section class="profile-card">
+            <h2>{{ site_copy.person_profile.identification }}</h2>
+            {% if profile.document_type %}
+              <dl class="profile-data">
+                <div>
+                  <dt>{% interface_label profile.get_document_type_display %}</dt>
+                  <dd>{{ profile.document_number|default:site_copy.person_profile.number_not_added }}</dd>
+                </div>
+              </dl>
+              {% if profile.document_photo %}
+                <a class="profile-file" href="{{ document_url }}">{{ site_copy.person_profile.view_document_photo }}</a>
+              {% endif %}
+            {% else %}
+              <p class="muted">{{ site_copy.person_profile.no_identification_on_file }}</p>
+            {% endif %}
+          </section>
+        {% elif own_profile %}
+          <section class="profile-card">
+            <h2>{{ site_copy.person_profile.account_access }}</h2>
+            <dl class="profile-data">
+              <div>
+                <dt>{{ site_copy.person_profile.username }}</dt>
+                <dd>{{ person.username }}</dd>
+              </div>
+            </dl>
+            <a class="profile-file" href="{% url 'password_change' %}">{{ site_copy.person_profile.change_password }}</a>
+          </section>
+        {% endif %}
+      </div>
     </div>
-  </div>
   </article>
 {% endblock %}

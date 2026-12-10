@@ -1,64 +1,74 @@
 {% extends 'base.html' %}
-{% block content %}<span class="kicker">{{ site_copy.tickets.operations }}</span>
-<h1>{% if user.role == 'resident' %}{{ site_copy.tickets.my_requests }}{% elif user.role == 'technician' %}{{ site_copy.tickets.work_queue }}{% else %}{{ site_copy.tickets.all_tickets }}{% endif %}</h1>
-{% if user.role != 'resident' %}
-  <p><a href="{% url 'incident_board' %}">সম্মিলিত মেরামতের কাজ</a>
-  </p>
-{% endif %}
-<form class="filters panel" method="get">
-  <label>
-    {{ site_copy.tickets.search }}<input name="q"
-                                         value="{{ filters.q }}"
-                                         placeholder="{{ site_copy.tickets.title_or_fn_00001 }}">
-  </label>
-  <label>
-    {{ site_copy.tickets.status }}<select name="status">
-    <option value="">{{ site_copy.tickets.any_status }}</option>
-    {% for key,label in statuses %}
-      <option value="{{ key }}" {% if filters.status == key %}selected{% endif %}>{% interface_label label %}</option>
-    {% endfor %}
-    </select>
-  </label>
-  <label>
-    {{ site_copy.tickets.priority }}<select name="priority">
-    <option value="">{{ site_copy.tickets.any_priority }}</option>
-    {% for key,label in priorities %}
-      <option value="{{ key }}" {% if filters.priority == key %}selected{% endif %}>{% interface_label label %}</option>
-    {% endfor %}
-    </select>
-  </label>
-  <label>
-    {{ site_copy.tickets.category }}<select name="category">
-    <option value="">{{ site_copy.tickets.all_categories }}</option>
-    {% for c in categories %}
-      <option value="{{ c.pk }}"
-              {% if filters.category == c.pk|stringformat:"s" %}selected{% endif %}>{{ c }}</option>
-    {% endfor %}
-    </select>
-  </label>
-  <label>
-    {{ site_copy.tickets.building }}<select name="building">
-    <option value="">{{ site_copy.tickets.all_buildings }}</option>
-    {% for b in buildings %}
-      <option value="{{ b.pk }}"
-              {% if filters.building == b.pk|stringformat:"s" %}selected{% endif %}>{{ b }}</option>
-    {% endfor %}
-    </select>
-  </label>
-  {% if techs %}
+{% block content %}
+  <span class="kicker">{{ site_copy.tickets.operations }}</span>
+  <h1>{% if user.role == 'resident' %}{{ site_copy.tickets.my_requests }}{% elif user.role == 'technician' %}{{ site_copy.tickets.work_queue }}{% else %}{{ site_copy.tickets.all_tickets }}{% endif %}</h1>
+  {% if user.role != 'resident' %}
+    <p>
+      <a href="{% url 'incident_board' %}">সম্মিলিত মেরামতের কাজ</a>
+    </p>
+  {% endif %}
+  <form class="filters panel" method="get">
     <label>
-      {{ site_copy.tickets.technician }}<select name="tech">
-      <option value="">{{ site_copy.tickets.all_technicians }}</option>
-      {% for p in techs %}
-        <option value="{{ p.pk }}"
-                {% if filters.tech == p.pk|stringformat:"s" %}selected{% endif %}>{{ p }}</option>
-      {% endfor %}
+      {{ site_copy.tickets.search }}
+      <input name="q"
+             value="{{ filters.q }}"
+             placeholder="{{ site_copy.tickets.title_or_fn_00001 }}">
+    </label>
+    <label>
+      {{ site_copy.tickets.status }}
+      <select name="status">
+        <option value="">{{ site_copy.tickets.any_status }}</option>
+        {% for key,label in statuses %}
+          <option value="{{ key }}" {% if filters.status == key %}selected{% endif %}>{% interface_label label %}</option>
+        {% endfor %}
       </select>
     </label>
-  {% endif %}<button class="button">{{ site_copy.tickets.filter }}</button><a href="{% url 'tickets' %}">{{ site_copy.tickets.clear }}</a>
-</form>
-<div class="panel flush">
-  {% include 'ticket_rows.html' %}
-  {% include 'paging.html' %}
-</div>
+    <label>
+      {{ site_copy.tickets.priority }}
+      <select name="priority">
+        <option value="">{{ site_copy.tickets.any_priority }}</option>
+        {% for key,label in priorities %}
+          <option value="{{ key }}" {% if filters.priority == key %}selected{% endif %}>{% interface_label label %}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      {{ site_copy.tickets.category }}
+      <select name="category">
+        <option value="">{{ site_copy.tickets.all_categories }}</option>
+        {% for c in categories %}
+          <option value="{{ c.pk }}"
+                  {% if filters.category == c.pk|stringformat:"s" %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      {{ site_copy.tickets.building }}
+      <select name="building">
+        <option value="">{{ site_copy.tickets.all_buildings }}</option>
+        {% for b in buildings %}
+          <option value="{{ b.pk }}"
+                  {% if filters.building == b.pk|stringformat:"s" %}selected{% endif %}>{{ b }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    {% if techs %}
+      <label>
+        {{ site_copy.tickets.technician }}
+        <select name="tech">
+          <option value="">{{ site_copy.tickets.all_technicians }}</option>
+          {% for p in techs %}
+            <option value="{{ p.pk }}"
+                    {% if filters.tech == p.pk|stringformat:"s" %}selected{% endif %}>{{ p }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    {% endif %}
+    <button class="button">{{ site_copy.tickets.filter }}</button>
+    <a href="{% url 'tickets' %}">{{ site_copy.tickets.clear }}</a>
+  </form>
+  <div class="panel flush">
+    {% include 'ticket_rows.html' %}
+    {% include 'paging.html' %}
+  </div>
 {% endblock %}

@@ -13,7 +13,11 @@
       {% for t in rows %}
         <tr>
           <td data-label="{{ site_copy.ticket_rows.request }}">
-            <div class="cell-value"><a href="{% url 'detail' t.pk %}"><strong>{{ t.title }}</strong><small>{{ t.reference }} · {{ t.category }}</small></a>
+            <div class="cell-value">
+              <a href="{% url 'detail' t.pk %}">
+                <strong>{{ t.title }}</strong>
+                <small>{{ t.reference }} · {{ t.category }}</small>
+              </a>
             </div>
           </td>
           <td data-label="{{ site_copy.ticket_rows.unit }}">

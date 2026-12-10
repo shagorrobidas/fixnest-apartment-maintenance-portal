@@ -15,7 +15,12 @@
       <p class="warning">{{ site_copy.form.immediate_danger_do_not_wait_for_a_portal_response_contact_build }}</p>
     {% endif %}
     <form method="post"
-          enctype="multipart/form-data"{% if form.description %} class="rich-field" novalidate{% endif %}>{% csrf_token %}{{ form.as_p }}<div class="actions"><button class="button">{% interface_label submit|default:site_copy.form.save_changes %}</button><a href="{% url 'dashboard' %}">{{ site_copy.form.back_to_overview }}</a>
+          enctype="multipart/form-data"{% if form.description %} class="rich-field" novalidate{% endif %}>
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="actions">
+        <button class="button">{% interface_label submit|default:site_copy.form.save_changes %}</button>
+        <a href="{% url 'dashboard' %}">{{ site_copy.form.back_to_overview }}</a>
       </div>
     </form>
   </section>

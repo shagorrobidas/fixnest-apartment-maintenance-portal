@@ -1,4 +1,5 @@
-{% autoescape off %}প্রিয় {{ person }},
+{% autoescape off %}
+প্রিয় {{ person }},
 
 {{ manager }} আপনাকে {{ buildings }} ভবনের FixNest পোর্টালে প্রবেশের জন্য এই আমন্ত্রণ পাঠিয়েছেন।
 {{ intro }}
@@ -7,4 +8,5 @@
 এই আমন্ত্রণটি অপ্রত্যাশিত হলে আপনার ভবন ব্যবস্থাপকের সঙ্গে যোগাযোগ করুন।
 
 UID: {{ person.username }}
-Temporary password: {{ password }}{% endautoescape %}
+Temporary password: {{ password }}
+{% endautoescape %}

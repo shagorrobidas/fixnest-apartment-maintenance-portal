@@ -7,11 +7,24 @@
       <p>প্রিয় {{ person }},</p>
       <p>{{ manager }} আপনাকে {{ buildings }} ভবনের FixNest পোর্টালে প্রবেশের জন্য এই আমন্ত্রণ পাঠিয়েছেন। {{ intro }}</p>
       <div style="background:#f3f7f3;padding:12px 16px">
-        <div>ইউজারনেম (UID) <strong dir="ltr">{{ person.username }}</strong></div>
-        <div>অস্থায়ী পাসওয়ার্ড <strong dir="ltr">{{ password }}</strong></div>
+        <div>
+          ইউজারনেম (UID) <strong dir="ltr">{{ person.username }}</strong>
+        </div>
+        <div>
+          অস্থায়ী পাসওয়ার্ড <strong dir="ltr">{{ password }}</strong>
+        </div>
       </div>
-      <p><a href="{{ login_url }}" style="display:inline-block;background:#146b50;color:white;padding:10px 18px;text-decoration:none;border-radius:4px">FixNest-এ লগইন করুন</a></p>
-      <p>বোতামটি ব্যবহার করা না গেলে এই ঠিকানাটি ব্রাউজারে খুলুন:<br><a href="{{ login_url }}" style="overflow-wrap:anywhere">{{ login_url }}</a></p>
+      <p>
+        <a href="{{ login_url }}"
+           style="display:inline-block;background:#146b50;color:white;padding:10px 18px;text-decoration:none;border-radius:4px">
+          FixNest-এ লগইন করুন
+        </a>
+      </p>
+      <p>
+        বোতামটি ব্যবহার করা না গেলে এই ঠিকানাটি ব্রাউজারে খুলুন:
+        <br>
+        <a href="{{ login_url }}" style="overflow-wrap:anywhere">{{ login_url }}</a>
+      </p>
       <p>এই আমন্ত্রণটি অপ্রত্যাশিত হলে আপনার ভবন ব্যবস্থাপকের সঙ্গে যোগাযোগ করুন।</p>
     </div>
   </body>
