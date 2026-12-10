@@ -4,6 +4,10 @@
   <section class="panel">
     <h1>পড়ার স্বীকৃতি</h1>
     <h2>{{ notice.title }}</h2>
-    <ul>{% for person in people %}<li>{{ person }} · {{ person.email }} — {% if person.confirmed %}স্বীকৃতি দিয়েছেন{% else %}অপেক্ষমাণ{% endif %}</li>{% endfor %}</ul>
+    <ul>
+      {% for person in people %}
+        <li>{{ person }} · {{ person.email }} — {% if person.confirmed %}স্বীকৃতি দিয়েছেন{% else %}অপেক্ষমাণ{% endif %}</li>
+      {% endfor %}
+    </ul>
   </section>
 {% endblock %}
