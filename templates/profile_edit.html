@@ -5,25 +5,43 @@
   <div class="profile-page profile-editor">
     <a class="back" href="{% url 'my_profile' %}">{{ site_copy.profile_edit.my_profile }}</a>
     <h1>{{ site_copy.profile_edit.edit_my_profile }}</h1>
-    {% if pending %}<section class="warning"><h2>{{ site_copy.profile_edit.requested_items }}</h2>
-      <ul>{% for item in pending %}<li>{% interface_label item.get_item_display %}{% if item.note %} · {{ item.note }}{% endif %}</li>{% endfor %}</ul>
+    {% if pending %}
+      <section class="warning">
+        <h2>{{ site_copy.profile_edit.requested_items }}</h2>
+        <ul>
+          {% for item in pending %}
+            <li>{% interface_label item.get_item_display %}{% if item.note %} · {{ item.note }}{% endif %}</li>
+          {% endfor %}
+        </ul>
       </section>
     {% endif %}
     <form method="post" enctype="multipart/form-data" class="person-form">
-      {% csrf_token %}{{ form.non_field_errors }}
+      {% csrf_token %}
+      {{ form.non_field_errors }}
       {% for title, fields in form.sections %}
         <section class="profile-card" aria-labelledby="section-{{ forloop.counter }}">
           <h2 id="section-{{ forloop.counter }}">{% interface_label title %}</h2>
           <div class="person-fields">
-            {% for field in fields %}<div>{{ field.label_tag }}{{ field }}{{ field.errors }}
-              {% if field.help_text %}<small id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>{% endif %}
+            {% for field in fields %}
+              <div>
+                {{ field.label_tag }}
+                {{ field }}
+                {{ field.errors }}
+                {% if field.help_text %}
+                  <small id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>
+                {% endif %}
               </div>
             {% endfor %}
           </div>
-          {% if forloop.last %}<small>{{ site_copy.profile_edit.choose_a_new_photo_only_when_adding_or_replacing_one }}</small>{% endif %}
+          {% if forloop.last %}
+            <small>{{ site_copy.profile_edit.choose_a_new_photo_only_when_adding_or_replacing_one }}</small>
+          {% endif %}
         </section>
       {% endfor %}
-      <div class="editor-actions"><a href="{% url 'my_profile' %}">{{ site_copy.profile_edit.cancel }}</a><button class="button">{{ site_copy.profile_edit.save_profile }}</button></div>
+      <div class="editor-actions">
+        <a href="{% url 'my_profile' %}">{{ site_copy.profile_edit.cancel }}</a>
+        <button class="button">{{ site_copy.profile_edit.save_profile }}</button>
+      </div>
     </form>
   </div>
 {% endblock %}
