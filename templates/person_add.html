@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}{{ site_copy.person_add.add }} {% interface_label role_label as display_label %}{{ display_label|lower }} {{ site_copy.person_add.fixnest }}{% endblock %}
+{% block content %}
+  {% form_wording form %}
+  <section class="panel narrow">
+    <a class="back" href="{% url 'people' %}">{{ site_copy.person_add.people }}</a>
+    <h1>{{ site_copy.person_add.add }} {% interface_label role_label as display_label %}{{ display_label|lower }}</h1>
+    <p>{{ site_copy.person_add.the_new }} {% interface_label role_label as display_label %}{{ display_label|lower }} {{ site_copy.person_add.will_receive_an_email_invitation_to_activate_their_account }}</p>
+    <form method="post" enctype="multipart/form-data" class="person-form">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for title, fields in form.sections %}
+        <fieldset>
+          <legend>{% interface_label title %}</legend>
+          <div class="person-fields">
+            {% for field in fields %}
+              <div>
+                {{ field.label_tag }}{{ field }}{{ field.errors }}
+                {% if field.help_text %}<small id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>{% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        </fieldset>
+      {% endfor %}
+      <button class="button">{{ site_copy.person_add.add }} {% interface_label role_label as display_label %}{{ display_label|lower }} {{ site_copy.person_add.and_send_invitation }}</button>
+    </form>
+  </section>
+{% endblock %}
