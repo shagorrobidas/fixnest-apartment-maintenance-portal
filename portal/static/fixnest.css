@@ -1880,3 +1880,92 @@ th {
   inline-size: 1.15rem;
   block-size: 1.15rem;
 }
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .sidebar,
+  .workspace > header,
+  .workspace > footer,
+  .skip,
+  .message,
+  .no-print,
+  .print-report {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .layout {
+    display: block;
+    min-height: auto;
+  }
+
+  .workspace,
+  .workspace main {
+    padding: 0;
+    margin: 0;
+    max-width: none;
+  }
+
+  .panel {
+    box-shadow: none;
+    border: 1px solid #cbd8cf;
+    break-inside: avoid;
+  }
+
+  .report-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .scroll {
+    overflow: visible;
+  }
+
+  .record-table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .record-table thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    display: table-header-group;
+  }
+
+  .record-table tbody {
+    display: table-row-group;
+  }
+
+  .record-table tr {
+    display: table-row;
+    padding: 0;
+  }
+
+  .record-table th,
+  .record-table td {
+    display: table-cell;
+    padding: .55rem .75rem;
+    border-bottom: 1px solid #dce7df;
+    text-align: left;
+  }
+
+  .record-table td[data-label]:not(:first-child)::before {
+    content: none;
+  }
+}

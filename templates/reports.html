@@ -1,8 +1,25 @@
 {% extends 'base.html' %}
 {% block content %}
-  <span class="kicker">{{ site_copy.reports.operations_insight }}</span>
-  <h1>{{ site_copy.reports.maintenance_reports }}</h1>
-  <form class="panel filters">
+  <div class="section-head">
+    <div>
+      <span class="kicker">{{ site_copy.reports.operations_insight }}</span>
+      <h1>{{ site_copy.reports.maintenance_reports }}</h1>
+    </div>
+    <button type="button"
+            class="button print-report no-print"
+            data-print-report>
+      {{ site_copy.reports.print_report|default:"Print report" }}
+    </button>
+  </div>
+  <div class="print-only print-report-meta">
+    <p>
+      <strong>FixNest · {{ site_copy.reports.maintenance_reports }}</strong>
+      {% if request.GET.start or request.GET.end %}
+        · {{ site_copy.reports.from }}: {{ request.GET.start|default:"—" }} · {{ site_copy.reports.to }}: {{ request.GET.end|default:"—" }}
+      {% endif %}
+    </p>
+  </div>
+  <form class="panel filters no-print">
     <label>
       {{ site_copy.reports.from }}
       <input type="date" name="start" value="{{ request.GET.start }}">
