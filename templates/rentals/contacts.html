@@ -14,7 +14,8 @@
       <form id="enquiry"
             method="post"
             action="{% url 'rental_contacts' %}#enquiry">
-        {% csrf_token %}{{ enquiry_form.non_field_errors }}
+        {% csrf_token %}
+        {{ enquiry_form.non_field_errors }}
         {% for field in enquiry_form %}
           <div class="contact-field{% if field.name == 'message' %} contact-message{% endif %}">
             {{ field.label_tag }}{{ field }}{{ field.errors }}
@@ -32,26 +33,25 @@
       {% for listing in page_obj %}
         <article class="contact-card">
           <p class="listing-location">{{ listing.unit.building }} {{ site_copy.rentals_contacts.unit }} {{ listing.unit.number }}</p>
-          <h3><a href="{% url 'rental_detail' listing.pk %}">{{ listing.title }}</a>
+          <h3>
+            <a href="{% url 'rental_detail' listing.pk %}">{{ listing.title }}</a>
           </h3>
           <dl>
             <div>
               <dt>{{ site_copy.rentals_contacts.viewing_contact }}</dt>
-              <dd>
-                {{ listing.contact_name }}
-              </dd>
+              <dd>{{ listing.contact_name }}</dd>
             </div>
             {% if listing.viewing_hours %}
               <div>
                 <dt>{{ site_copy.rentals_contacts.viewing_hours }}</dt>
-                <dd>
-                  {{ listing.viewing_hours }}
-                </dd>
+                <dd>{{ listing.viewing_hours }}</dd>
               </div>
             {% endif %}
           </dl>
           <div class="contact-actions">
-            {% if listing.viewing_phone_uri %}<a href="{{ listing.viewing_phone_uri }}">{{ site_copy.rentals_contacts.call }} {{ listing.contact_phone }}</a>{% endif %}
+            {% if listing.viewing_phone_uri %}
+              <a href="{{ listing.viewing_phone_uri }}">{{ site_copy.rentals_contacts.call }} {{ listing.contact_phone }}</a>
+            {% endif %}
             <a class="button"
                href="{% url 'rental_detail' listing.pk %}#viewing">{{ site_copy.rentals_contacts.request_a_visit }}</a>
           </div>
