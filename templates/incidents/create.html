@@ -9,6 +9,12 @@
       <p>এই ভবনে যুক্ত করার মতো অন্য কোনো সক্রিয় রিপোর্ট নেই।</p>
     {% elif not form.fields.assignee.queryset.exists %}
       <p>দায়িত্ব দেওয়ার জন্য এই ভবনে একজন সক্রিয় টেকনিশিয়ান প্রয়োজন।</p>
-{% else %}<form method="post">{% csrf_token %}{{ form.as_p }}<button class="button">কাজ তৈরি ও দায়িত্ব দিন</button></form>{% endif %}
+    {% else %}
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="button">কাজ তৈরি ও দায়িত্ব দিন</button>
+      </form>
+    {% endif %}
   </section>
 {% endblock %}

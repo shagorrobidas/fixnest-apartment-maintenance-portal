@@ -56,7 +56,7 @@
   margin-bottom: 1.6rem;
 }
 
-.desk-search>label {
+.desk-search > label {
   display: block;
   font-weight: 650;
   margin-bottom: .4rem;
@@ -191,7 +191,7 @@
   padding: .85rem 1rem;
 }
 
-.desk-results li+li {
+.desk-results li + li {
   border-top: 1px solid var(--border);
 }
 
@@ -201,7 +201,7 @@
   white-space: pre-line;
 }
 
-.desk-results li>div {
+.desk-results li > div {
   min-width: 0;
 }
 

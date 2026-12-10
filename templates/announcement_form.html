@@ -7,14 +7,18 @@
     <a class="back" href="{% url 'dashboard' %}">{{ site_copy.form.back_to_overview }}</a>
     <h1>{{ site_copy.dashboard.post_a_notice }}</h1>
     <form method="post" class="person-form notice-compose" novalidate>
-      {% csrf_token %}{% if draft %}<input type="hidden"
-                                           name="revision"
-                                           value="{{ draft.revision }}">{% endif %}{{ form.non_field_errors }}
+      {% csrf_token %}
+      {% if draft %}
+        <input type="hidden" name="revision" value="{{ draft.revision }}">
+      {% endif %}
+      {{ form.non_field_errors }}
       <div hidden id="notice-template-picker" lang="bn">
         <label for="notice-template">নোটিশের খসড়া</label>
         <select id="notice-template">
           <option value="">সাধারণ নোটিশের কাঠামো</option>
-          {% for draft in notice_templates %}<option value="{{ forloop.counter0 }}">{{ draft.title }}</option>{% endfor %}
+          {% for draft in notice_templates %}
+            <option value="{{ forloop.counter0 }}">{{ draft.title }}</option>
+          {% endfor %}
         </select>
         <small>বন্ধনীর তথ্যগুলো পূরণ করুন। প্রকাশের সময় স্মারক নম্বর, তারিখ ও জারিকারীর নাম যুক্ত হবে।</small>
       </div>
@@ -22,9 +26,15 @@
         <fieldset>
           <legend>{{ heading }}</legend>
           {% for field in fields %}
-            <div{% if field.name == 'message' %} class="rich-field"{% endif %}>{{ field.label_tag }}{{ field }}{{ field.errors }}
-              {% if field.name == 'floor' %}<small>ব্লক বা তলা দিলে ওই ভবনের বর্তমান বাসিন্দাদের বাছাই করা হবে।</small>{% endif %}
-            {% if field.name == 'publish_at' %}<small>বাংলাদেশ সময়</small>{% endif %}</div>
+            <div{% if field.name == 'message' %} class="rich-field"{% endif %}>
+              {{ field.label_tag }}{{ field }}{{ field.errors }}
+              {% if field.name == 'floor' %}
+                <small>ব্লক বা তলা দিলে ওই ভবনের বর্তমান বাসিন্দাদের বাছাই করা হবে।</small>
+              {% endif %}
+              {% if field.name == 'publish_at' %}
+                <small>বাংলাদেশ সময়</small>
+              {% endif %}
+            </div>
           {% endfor %}
         </fieldset>
       {% endfor %}

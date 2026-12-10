@@ -5,7 +5,10 @@
   {% form_wording form %}
   <header class="mail-pane-heading">
     {% include 'messages/avatar.html' with contact=person only %}
-    <div><h2>{{ person }}</h2><small>{% interface_label person.get_role_display %}</small></div>
+    <div>
+      <h2>{{ person }}</h2>
+      <small>{% interface_label person.get_role_display %}</small>
+    </div>
   </header>
   <div class="mail-history"
        tabindex="0"
@@ -16,7 +19,9 @@
     {% endif %}
     <ol class="mail-log">
       {% for entry in entries %}
-        {% ifchanged entry.created_at|date:"Y-m-d" %}<li class="mail-date">{{ entry.created_at|date:"j F Y" }}</li>{% endifchanged %}
+        {% ifchanged entry.created_at|date:"Y-m-d" %}
+          <li class="mail-date">{{ entry.created_at|date:"j F Y" }}</li>
+        {% endifchanged %}
         <li class="mail-entry {% if entry.sender_id == user.pk %}outgoing{% endif %}">
           <div class="mail-bubble">{{ entry.body }}</div>
           <small>{% if entry.sender_id == user.pk %}{{ site_copy.messages_conversation.you }}{% else %}{{ person }}{% endif %} · <time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|date:"H:i" }}</time></small>
@@ -28,17 +33,23 @@
          href="?page={{ page_obj.previous_page_number }}&amp;list={{ threads.number }}">{{ site_copy.messages_conversation.newer_messages }}</a>
     {% else %}
       <script>
-      const historyPane = document.currentScript.parentElement;
-      document.addEventListener('DOMContentLoaded', () => { historyPane.scrollTop = historyPane.scrollHeight; });
-    </script>
+        const historyPane = document.currentScript.parentElement;
+        document.addEventListener('DOMContentLoaded', () => {
+          historyPane.scrollTop = historyPane.scrollHeight;
+        });
+      </script>
     {% endif %}
   </div>
   {% if can_reply %}
     <form method="post" class="mail-reply">
       {% csrf_token %}
       {{ form.non_field_errors }}
-      <div class="mail-field">{{ form.body.label_tag }}{{ form.body }}{{ form.body.errors }}</div>
-      <button class="button">{{ site_copy.messages_conversation.send_reply }} <span aria-hidden="true">↗</span></button>
+      <div class="mail-field">
+        {{ form.body.label_tag }}{{ form.body }}{{ form.body.errors }}
+      </div>
+      <button class="button">
+        {{ site_copy.messages_conversation.send_reply }} <span aria-hidden="true">↗</span>
+      </button>
     </form>
   {% else %}
     <p class="mail-unavailable">{{ site_copy.messages_conversation.this_conversation_is_read_only_because_the_contact_is_no_longer_ }}</p>

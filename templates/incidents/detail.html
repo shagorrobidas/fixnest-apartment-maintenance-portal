@@ -7,10 +7,30 @@
     <div>
       <section class="panel">
         <h2>যুক্ত রিপোর্ট</h2>
-        <ul>{% for ticket in tickets %}<li><a href="{% url 'detail' ticket.pk %}">{{ ticket.reference }} · {{ ticket.title }}</a> · {{ ticket.unit.number }} · {{ ticket.get_status_display }}</li>{% empty %}<li>বর্তমানে কোনো রিপোর্ট যুক্ত নেই।</li>{% endfor %}</ul></section>
+        <ul>
+          {% for ticket in tickets %}
+            <li>
+              <a href="{% url 'detail' ticket.pk %}">{{ ticket.reference }} · {{ ticket.title }}</a> · {{ ticket.unit.number }} · {{ ticket.get_status_display }}
+            </li>
+          {% empty %}
+            <li>বর্তমানে কোনো রিপোর্ট যুক্ত নেই।</li>
+          {% endfor %}
+        </ul>
+      </section>
       <section class="panel">
         <h2>কাজের অগ্রগতি</h2>
-        <ol class="timeline">{% for event in updates %}<li><strong>{{ event.label }}</strong><small>{{ event.actor }} · {{ event.created_at|date:"d-m-Y, H:i" }}</small>{% if event.note %}<p>{{ event.note|linebreaksbr }}</p>{% endif %}</li>{% endfor %}</ol></section>
+        <ol class="timeline">
+          {% for event in updates %}
+            <li>
+              <strong>{{ event.label }}</strong>
+              <small>{{ event.actor }} · {{ event.created_at|date:"d-m-Y, H:i" }}</small>
+              {% if event.note %}
+                <p>{{ event.note|linebreaksbr }}</p>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
     </div>
     {% if incident.status != 'resolved' %}
       <aside>
@@ -20,24 +40,39 @@
           <form method="post">
             {% csrf_token %}
             <input type="hidden" name="revision" value="{{ incident.revision }}">
-            {{ progress.as_p }}<button class="button" name="intent" value="progress">আপডেট পাঠান</button>
+            {{ progress.as_p }}
+            <button class="button" name="intent" value="progress">আপডেট পাঠান</button>
           </form>
         </section>
-        {% if manager %}{% if link_form.fields.tickets.queryset.exists or link_form.errors %}<section class="panel"><details {% if link_form.errors %}open{% endif %}><summary>আরও রিপোর্ট যুক্ত করুন</summary>
-        <form method="post">
-          {% csrf_token %}
-          <input type="hidden" name="revision" value="{{ incident.revision }}">
-          {{ link_form.as_p }}<button class="button"
-                                      name="intent"
-                                      value="link">রিপোর্ট যুক্ত করুন</button></form></details></section>{% endif %}
-      {% if reassign.fields.assignee.queryset.exists or reassign.errors %}<section class="panel"><details {% if reassign.errors %}open{% endif %}><summary>দায়িত্ব পরিবর্তন</summary>
-      <form method="post">
-        {% csrf_token %}
-        <input type="hidden" name="revision" value="{{ incident.revision }}">
-        {{ reassign.as_p }}<button class="button"
-                                   name="intent"
-                                   value="reassign">দায়িত্ব দিন</button></form></details></section>{% endif %}{% endif %}
-</aside>
-{% endif %}
-</div>
+        {% if manager %}
+          {% if link_form.fields.tickets.queryset.exists or link_form.errors %}
+            <section class="panel">
+              <details {% if link_form.errors %}open{% endif %}>
+                <summary>আরও রিপোর্ট যুক্ত করুন</summary>
+                <form method="post">
+                  {% csrf_token %}
+                  <input type="hidden" name="revision" value="{{ incident.revision }}">
+                  {{ link_form.as_p }}
+                  <button class="button" name="intent" value="link">রিপোর্ট যুক্ত করুন</button>
+                </form>
+              </details>
+            </section>
+          {% endif %}
+          {% if reassign.fields.assignee.queryset.exists or reassign.errors %}
+            <section class="panel">
+              <details {% if reassign.errors %}open{% endif %}>
+                <summary>দায়িত্ব পরিবর্তন</summary>
+                <form method="post">
+                  {% csrf_token %}
+                  <input type="hidden" name="revision" value="{{ incident.revision }}">
+                  {{ reassign.as_p }}
+                  <button class="button" name="intent" value="reassign">দায়িত্ব দিন</button>
+                </form>
+              </details>
+            </section>
+          {% endif %}
+        {% endif %}
+      </aside>
+    {% endif %}
+  </div>
 {% endblock %}

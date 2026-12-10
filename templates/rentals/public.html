@@ -7,19 +7,25 @@
     <title>{% block title %}{{ site_copy.rentals_public.apartments_to_let_fixnest }}{% endblock %}</title>
     <meta name="description"
           content="{% block description %}{{ site_copy.rentals_public.find_available_apartments_at_fixnest_housing_society_compare_mon }}{% endblock %}">
-    {% if preview %}<meta name="robots" content="noindex, nofollow">{% endif %}
+    {% if preview %}
+      <meta name="robots" content="noindex, nofollow">
+    {% endif %}
     <link rel="stylesheet" href="{% static 'fixnest.css' %}">
     <link rel="stylesheet" href="{% static 'rental-public.css' %}">
   </head>
   <body class="rental-public">
     <a class="skip" href="#main">{{ site_copy.rentals_public.skip_to_content }}</a>
-    <header class="public-nav" id="top"><div><a href="{% url 'rental_board' %}" class="public-wordmark"><span aria-hidden="true">⌂</span> {{ site_copy.rentals_public.fixnest }}</a>
-      <nav aria-label="{{ site_copy.rentals_public.main_navigation }}">
-        <a href="{% url 'rental_board' %}#listings">{{ site_copy.rentals_public.apartments }}</a>
-        <a href="{% url 'rental_guide' %}">{{ site_copy.rentals_public.rental_guide }}</a>
-        <a href="{% url 'rental_contacts' %}">{{ site_copy.rentals_public.contact_us }}</a>
-        {% include 'rentals/account_links.html' %}
-      </nav>
+    <header class="public-nav" id="top">
+      <div>
+        <a href="{% url 'rental_board' %}" class="public-wordmark">
+          <span aria-hidden="true">⌂</span> {{ site_copy.rentals_public.fixnest }}
+        </a>
+        <nav aria-label="{{ site_copy.rentals_public.main_navigation }}">
+          <a href="{% url 'rental_board' %}#listings">{{ site_copy.rentals_public.apartments }}</a>
+          <a href="{% url 'rental_guide' %}">{{ site_copy.rentals_public.rental_guide }}</a>
+          <a href="{% url 'rental_contacts' %}">{{ site_copy.rentals_public.contact_us }}</a>
+          {% include 'rentals/account_links.html' %}
+        </nav>
       </div>
     </header>
     <main id="main">
@@ -31,8 +37,9 @@
     <footer class="society-footer">
       <div class="footer-inner">
         <div class="footer-main">
-          <a href="{% url 'rental_board' %}"
-             class="public-wordmark"><span aria-hidden="true">⌂</span> {{ site_copy.rentals_public.fixnest }}</a>
+          <a href="{% url 'rental_board' %}" class="public-wordmark">
+            <span aria-hidden="true">⌂</span> {{ site_copy.rentals_public.fixnest }}
+          </a>
           <nav aria-label="{{ site_copy.rentals_public.footer_navigation }}">
             <a href="{% url 'rental_board' %}#listings">{{ site_copy.rentals_public.browse_apartments }}</a>
             <a href="{% url 'rental_guide' %}#about">{{ site_copy.rentals_public.about_fixnest }}</a>

@@ -13,7 +13,9 @@
     document.getElementById('notice-template-picker').hidden = false;
     picker.addEventListener('change', () => {
       const draft = picker.value === '' ? generalDraft : drafts[picker.value];
-      if (!draft) return;
+      if (!draft) {
+        return;
+      }
       title.value = draft.title;
       editor.setData(draft.message);
       message.value = editor.getData();
@@ -21,6 +23,9 @@
   }
 
   const editor = window.editors?.[message.id];
-  if (editor) enablePicker(editor);
-  else window.ckeditorRegisterCallback?.(message.id, enablePicker);
+  if (editor) {
+    enablePicker(editor);
+  } else {
+    window.ckeditorRegisterCallback?.(message.id, enablePicker);
+  }
 })();

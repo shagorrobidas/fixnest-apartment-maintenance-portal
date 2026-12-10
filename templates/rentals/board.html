@@ -8,27 +8,35 @@
       <br>
       <em>{{ site_copy.rentals_board.to_let }}</em>
     </h1>
-    <a class="browse-link"
-       href="#listings">{{ site_copy.rentals_board.explore_listings }} <span aria-hidden="true">↓</span></a>
+    <a class="browse-link" href="#listings">
+      {{ site_copy.rentals_board.explore_listings }} <span aria-hidden="true">↓</span>
+    </a>
   </header>
   <form class="public-filters"
         method="get"
         action="{% url 'rental_board' %}#listings"
         role="search"
         aria-label="{{ site_copy.rentals_board.find_an_apartment }}">
-    {% if sort != 'newest' %}<input type="hidden" name="sort" value="{{ sort }}">{% endif %}
+    {% if sort != 'newest' %}
+      <input type="hidden" name="sort" value="{{ sort }}">
+    {% endif %}
     {% for field in filters %}
-      <div class="filter-field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+      <div class="filter-field">
+        {{ field.label_tag }}{{ field }}{{ field.errors }}
+      </div>
     {% endfor %}
-    <button class="button search-button"
-            type="submit"><span class="search-icon"
-                                aria-hidden="true"></span>{{ site_copy.rentals_board.search }}</button>
+    <button class="button search-button" type="submit">
+      <span class="search-icon" aria-hidden="true"></span>{{ site_copy.rentals_board.search }}
+    </button>
   </form>
   <section id="listings" aria-labelledby="listings-title">
     <header class="board-heading">
       <h2 id="listings-title">{{ site_copy.rentals_board.available_apartments }}</h2>
-      <div><span>{{ page_obj.paginator.count }} {% if page_obj.paginator.count == 1 %}{{ site_copy.rentals_board.listing }}{% else %}{{ site_copy.rentals_board.listings }}{% endif %}</span>
-        {% if has_filters %}<a href="{% url 'rental_board' %}{% if sort != 'newest' %}?sort={{ sort }}{% endif %}#listings">{{ site_copy.rentals_board.clear_filters }}</a>{% endif %}
+      <div>
+        <span>{{ page_obj.paginator.count }} {% if page_obj.paginator.count == 1 %}{{ site_copy.rentals_board.listing }}{% else %}{{ site_copy.rentals_board.listings }}{% endif %}</span>
+        {% if has_filters %}
+          <a href="{% url 'rental_board' %}{% if sort != 'newest' %}?sort={{ sort }}{% endif %}#listings">{{ site_copy.rentals_board.clear_filters }}</a>
+        {% endif %}
       </div>
     </header>
     <nav class="listing-sort"
@@ -55,32 +63,38 @@
                   <img src="{% url 'rental_gallery' listing.pk photo.pk %}"
                        alt=""
                        loading="lazy">
-              {% else %}<span class="listing-placeholder">{{ site_copy.rentals_board.unit }} {{ listing.unit.number }}</span>{% endif %}
-            {% endwith %}
-          {% endif %}
-        </div>
-        <div class="listing-info">
-          <p class="listing-location">{{ listing.unit.building }} <span>·</span> {{ site_copy.rentals_board.floor }} {{ listing.unit.floor }}</p>
-          <h3>{{ listing.title }}</h3>
-          <ul class="listing-facts"
-              aria-label="{{ site_copy.rentals_board.apartment_details }}">
-            <li>{{ listing.bedrooms }} {{ site_copy.rentals_board.bed }}</li>
-            <li>{{ listing.bathrooms }} {{ site_copy.rentals_board.bath }}</li>
-            <li>{{ listing.area_sqft|floatformat:"0g" }} {{ site_copy.rentals_board.sq_ft }}</li>
-          </ul>
-          <div class="listing-rent">
-            <div>
-              <strong>৳{{ listing.monthly_total|floatformat:"0g" }}</strong> {{ site_copy.rentals_board.month }}<small>{{ site_copy.rentals_board.including_service_charge }}</small>
-            </div>
-            <span class="listing-arrow" aria-hidden="true">↗</span>
+                {% else %}
+                  <span class="listing-placeholder">{{ site_copy.rentals_board.unit }} {{ listing.unit.number }}</span>
+                {% endif %}
+              {% endwith %}
+            {% endif %}
           </div>
-          <small class="listing-date">{{ site_copy.rentals_board.available }} {{ listing.available_from|date:"j M Y" }}</small>
-        </div>
+          <div class="listing-info">
+            <p class="listing-location">{{ listing.unit.building }} <span>·</span> {{ site_copy.rentals_board.floor }} {{ listing.unit.floor }}</p>
+            <h3>{{ listing.title }}</h3>
+            <ul class="listing-facts"
+                aria-label="{{ site_copy.rentals_board.apartment_details }}">
+              <li>{{ listing.bedrooms }} {{ site_copy.rentals_board.bed }}</li>
+              <li>{{ listing.bathrooms }} {{ site_copy.rentals_board.bath }}</li>
+              <li>{{ listing.area_sqft|floatformat:"0g" }} {{ site_copy.rentals_board.sq_ft }}</li>
+            </ul>
+            <div class="listing-rent">
+              <div>
+                <strong>৳{{ listing.monthly_total|floatformat:"0g" }}</strong> {{ site_copy.rentals_board.month }}<small>{{ site_copy.rentals_board.including_service_charge }}</small>
+              </div>
+              <span class="listing-arrow" aria-hidden="true">↗</span>
+            </div>
+            <small class="listing-date">{{ site_copy.rentals_board.available }} {{ listing.available_from|date:"j M Y" }}</small>
+          </div>
         </a>
       {% empty %}
         <div class="public-empty">
           <h3>{% if has_filters %}{{ site_copy.rentals_board.no_matching_apartments }}{% else %}{{ site_copy.rentals_board.no_apartments_listed_yet }}{% endif %}</h3>
-          {% if has_filters %}<a href="{% url 'rental_board' %}#listings">{{ site_copy.rentals_board.show_all_listings }}</a>{% elif user.role == 'manager' %}<a href="{% url 'rental_new' %}">{{ site_copy.rentals_board.post_a_vacant_apartment }}</a>{% else %}
+          {% if has_filters %}
+            <a href="{% url 'rental_board' %}#listings">{{ site_copy.rentals_board.show_all_listings }}</a>
+          {% elif user.role == 'manager' %}
+            <a href="{% url 'rental_new' %}">{{ site_copy.rentals_board.post_a_vacant_apartment }}</a>
+          {% else %}
             <p>{{ site_copy.rentals_board.new_listings_will_appear_here_when_a_manager_publishes_a_vacant_ }}</p>
           {% endif %}
         </div>

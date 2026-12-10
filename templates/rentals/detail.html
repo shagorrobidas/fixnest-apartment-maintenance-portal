@@ -5,18 +5,32 @@
 {% block content %}
   {% form_wording viewing_form %}
   {% if preview %}
-    <div class="warning"><strong>{{ site_copy.rentals_detail.private_draft_preview }}</strong> <a href="{% url 'rental_edit' listing.pk %}">{{ site_copy.rentals_detail.continue_editing_and_publish }}</a>
+    <div class="warning">
+      <strong>{{ site_copy.rentals_detail.private_draft_preview }}</strong>
+      <a href="{% url 'rental_edit' listing.pk %}">{{ site_copy.rentals_detail.continue_editing_and_publish }}</a>
     </div>
   {% endif %}
   <a class="back" href="{% url 'rental_board' %}">{{ site_copy.rentals_detail.apartments_to_let }}</a>
   <header class="section-head">
     <h1>{{ listing.title|default:site_copy.rentals_detail.untitled_apartment }}</h1>
-  {% if can_manage and not preview %}<a href="{% url 'rental_edit' listing.pk %}">{{ site_copy.rentals_detail.edit_listing }}</a>{% endif %}</header>
+    {% if can_manage and not preview %}
+      <a href="{% url 'rental_edit' listing.pk %}">{{ site_copy.rentals_detail.edit_listing }}</a>
+    {% endif %}
+  </header>
   <p>{{ listing.unit }} {{ site_copy.rentals_detail.floor }} {{ listing.unit.floor }} · {{ listing.address }}</p>
   <section class="viewing-strip">
-    <div><strong>{% if listing.monthly_total %}৳{{ listing.monthly_total }} {{ site_copy.rentals_detail.month }}{% else %}{{ site_copy.rentals_detail.rent_pending }}{% endif %}</strong><small>{{ site_copy.rentals_detail.including_service_charge_available }} {{ listing.available_from|date:"j M Y"|default:"—" }}</small>
+    <div>
+      <strong>{% if listing.monthly_total %}৳{{ listing.monthly_total }} {{ site_copy.rentals_detail.month }}{% else %}{{ site_copy.rentals_detail.rent_pending }}{% endif %}</strong>
+      <small>{{ site_copy.rentals_detail.including_service_charge_available }} {{ listing.available_from|date:"j M Y"|default:"—" }}</small>
     </div>
-    <div class="actions">{% if listing.viewing_phone_uri %}<a class="button" href="{{ listing.viewing_phone_uri }}">{{ site_copy.rentals_detail.call_for_a_viewing }}</a>{% endif %}{% if not preview %}<a href="#viewing">{{ site_copy.rentals_detail.request_a_visit }}</a>{% endif %}</div>
+    <div class="actions">
+      {% if listing.viewing_phone_uri %}
+        <a class="button" href="{{ listing.viewing_phone_uri }}">{{ site_copy.rentals_detail.call_for_a_viewing }}</a>
+      {% endif %}
+      {% if not preview %}
+        <a href="#viewing">{{ site_copy.rentals_detail.request_a_visit }}</a>
+      {% endif %}
+    </div>
   </section>
   <div class="detail-grid">
     <div>
@@ -30,21 +44,15 @@
         <dl class="facts">
           <div>
             <dt>{{ site_copy.rentals_detail.bedrooms }}</dt>
-            <dd>
-              {{ listing.bedrooms|default_if_none:"—" }}
-            </dd>
+            <dd>{{ listing.bedrooms|default_if_none:"—" }}</dd>
           </div>
           <div>
             <dt>{{ site_copy.rentals_detail.bathrooms }}</dt>
-            <dd>
-              {{ listing.bathrooms|default_if_none:"—" }}
-            </dd>
+            <dd>{{ listing.bathrooms|default_if_none:"—" }}</dd>
           </div>
           <div>
             <dt>{{ site_copy.rentals_detail.area_sq_ft }}</dt>
-            <dd>
-              {{ listing.area_sqft|default_if_none:"—" }}
-            </dd>
+            <dd>{{ listing.area_sqft|default_if_none:"—" }}</dd>
           </div>
         </dl>
         <div>{{ listing.description|rental_html }}</div>
@@ -88,8 +96,10 @@
       {% if listing.faqs %}
         <section class="panel">
           <h2>{{ site_copy.rentals_detail.frequently_asked_questions }}</h2>
-          {% for faq in listing.faqs %}<details class="rental-faq"><summary>{{ faq.question }}</summary>
-            <p>{{ faq.answer|linebreaksbr }}</p>
+          {% for faq in listing.faqs %}
+            <details class="rental-faq">
+              <summary>{{ faq.question }}</summary>
+              <p>{{ faq.answer|linebreaksbr }}</p>
             </details>
           {% endfor %}
         </section>
@@ -101,28 +111,20 @@
         <dl class="profile-data">
           <div>
             <dt>{{ site_copy.rentals_detail.base_monthly_rent }}</dt>
-            <dd>
-              ৳{{ listing.monthly_rent|default_if_none:"—" }}
-            </dd>
+            <dd>৳{{ listing.monthly_rent|default_if_none:"—" }}</dd>
           </div>
           <div>
             <dt>{{ site_copy.rentals_detail.monthly_service_charge }}</dt>
-            <dd>
-              ৳{{ listing.service_charge }}
-            </dd>
+            <dd>৳{{ listing.service_charge }}</dd>
           </div>
           <div>
             <dt>{{ site_copy.rentals_detail.one_time_deposit }}</dt>
-            <dd>
-              ৳{{ listing.deposit }}
-            </dd>
+            <dd>৳{{ listing.deposit }}</dd>
           </div>
           {% if listing.viewing_hours %}
             <div>
               <dt>{{ site_copy.rentals_detail.viewing_hours }}</dt>
-              <dd>
-                {{ listing.viewing_hours }}
-              </dd>
+              <dd>{{ listing.viewing_hours }}</dd>
             </div>
           {% endif %}
           <div>
@@ -137,7 +139,10 @@
           <p>{{ site_copy.rentals_detail.your_details_go_to_the_building_manager_for_confirmation }}</p>
           <form method="post"
                 action="{% url 'rental_detail' listing.pk %}#viewing"
-                class="person-form">{% csrf_token %}{{ viewing_form.as_p }}<button class="button">{{ site_copy.rentals_detail.request_viewing }}</button>
+                class="person-form">
+            {% csrf_token %}
+            {{ viewing_form.as_p }}
+            <button class="button">{{ site_copy.rentals_detail.request_viewing }}</button>
           </form>
           <a class="privacy-note"
              href="{% url 'rental_guide' %}#privacy">{{ site_copy.rentals_detail.how_your_viewing_details_are_used }}</a>

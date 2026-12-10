@@ -4,17 +4,27 @@
   {% include 'notice_letter.html' %}
   <section class="panel">
     <h2>যাঁরা পাবেন ({{ people|length }})</h2>
-    <ul class="notice-recipient-list">{% for person in people %}<li>{{ person }} · {{ person.email }}</li>{% endfor %}</ul>
-    {% if draft.data.publish_at %}<p>এই তালিকার প্রাপকেরাই নির্ধারিত সময়ে নোটিশটি পাবেন।</p>{% endif %}
+    <ul class="notice-recipient-list">
+      {% for person in people %}
+        <li>{{ person }} · {{ person.email }}</li>
+      {% endfor %}
+    </ul>
+    {% if draft.data.publish_at %}
+      <p>এই তালিকার প্রাপকেরাই নির্ধারিত সময়ে নোটিশটি পাবেন।</p>
+    {% endif %}
     <p>প্রকাশের সময়: {{ notice.publish_at|date:"d-m-Y, H:i" }} · বাংলাদেশ সময়</p>
-    {% if notice.requires_ack %}<p>এই নোটিশে পড়ার স্বীকৃতি চাওয়া হবে।</p>{% endif %}
+    {% if notice.requires_ack %}
+      <p>এই নোটিশে পড়ার স্বীকৃতি চাওয়া হবে।</p>
+    {% endif %}
     <form class="actions"
           method="post"
           action="{% url 'notice_confirm' draft.pk %}">
       {% csrf_token %}
       <input type="hidden" name="preview_token" value="{{ preview_token }}">
       <a href="{% url 'notice_edit' draft.pk %}">খসড়া সম্পাদনা</a>
-      <button class="button">{% if draft.data.publish_at %}প্রকাশের সময়সূচি নিশ্চিত করুন{% else %}এখন প্রকাশ করুন{% endif %}</button>
+      <button class="button">
+        {% if draft.data.publish_at %}প্রকাশের সময়সূচি নিশ্চিত করুন{% else %}এখন প্রকাশ করুন{% endif %}
+      </button>
     </form>
   </section>
 {% endblock %}
