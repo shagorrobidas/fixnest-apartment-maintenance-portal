@@ -1,20 +1,27 @@
-const menuToggle = document.querySelector('.menu-toggle');
-const menu = document.getElementById('workspace-menu');
+(() => {
+  'use strict';
 
-function setMenuOpen(open) {
-  menuToggle.setAttribute('aria-expanded', String(open));
-}
-
-menuToggle.addEventListener('click', () => {
-  setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
-});
-
-menu.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && menuToggle.getClientRects().length) {
-    setMenuOpen(false);
-    menuToggle.focus();
+  const menuToggle = document.querySelector('.menu-toggle');
+  const menu = document.getElementById('workspace-menu');
+  if (!menuToggle || !menu) {
+    return;
   }
-});
 
-setMenuOpen(false);
-menuToggle.hidden = false;
+  function setMenuOpen(open) {
+    menuToggle.setAttribute('aria-expanded', String(open));
+  }
+
+  menuToggle.addEventListener('click', () => {
+    setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  menu.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuToggle.getClientRects().length) {
+      setMenuOpen(false);
+      menuToggle.focus();
+    }
+  });
+
+  setMenuOpen(false);
+  menuToggle.hidden = false;
+})();
