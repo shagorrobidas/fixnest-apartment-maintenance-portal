@@ -17,7 +17,13 @@
       <span class="kicker">{{ site_copy.login.private_workspace }}</span>
       <h2>{{ site_copy.login.welcome_back }}</h2>
       <p>{{ site_copy.login.sign_in_with_your_fixnest_account }}</p>
-      <form method="post">{% csrf_token %}{{ form.as_p }}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button class="button">{{ site_copy.login.sign_in }}</button>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {% if next %}
+          <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+        <button class="button">{{ site_copy.login.sign_in }}</button>
       </form>
       <p class="muted">{{ site_copy.login.need_an_account_contact_your_property_manager }}</p>
       <a href="{% url 'rental_board' %}">{{ site_copy.login.browse_apartments_to_let }}</a>
