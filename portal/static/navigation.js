@@ -1,6 +1,12 @@
 (() => {
   'use strict';
 
+  document.querySelectorAll('[data-print-report]').forEach((button) => {
+    button.addEventListener('click', () => {
+      window.print();
+    });
+  });
+
   const menuToggle = document.querySelector('.menu-toggle');
   const menu = document.getElementById('workspace-menu');
   if (!menuToggle || !menu) {
