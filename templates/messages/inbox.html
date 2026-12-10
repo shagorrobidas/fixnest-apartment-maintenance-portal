@@ -4,8 +4,9 @@
   <div class="mailbox {% if inbox_view %}mailbox-inbox{% else %}mailbox-detail{% endif %}">
     <header class="mailbox-heading">
       <h1>{{ site_copy.messages_inbox.messages }}</h1>
-      <a class="button mail-new"
-         href="{% url 'compose_message' %}"><span aria-hidden="true">+</span> {{ site_copy.messages_inbox.new_message }}</a>
+      <a class="button mail-new" href="{% url 'compose_message' %}">
+        <span aria-hidden="true">+</span> {{ site_copy.messages_inbox.new_message }}
+      </a>
     </header>
     <div class="mailbox-frame">
       <section class="mail-rail"
@@ -27,7 +28,15 @@
                         title="{{ contact.last_sent|date:'d M Y, H:i' }}">{{ contact.last_sent|date:"d M" }}</time>
                 </div>
                 <small>{% interface_label contact.get_role_display %}</small>
-                <div class="mail-preview">{% if contact.has_unread %}<span class="mail-dot" aria-label="{{ site_copy.messages_inbox.unread }}"></span>{% endif %}{% if contact.last_sender == user.pk %}{{ site_copy.messages_inbox.you }} {% endif %}{{ contact.preview }}</div>
+                <div class="mail-preview">
+                  {% if contact.has_unread %}
+                    <span class="mail-dot" aria-label="{{ site_copy.messages_inbox.unread }}"></span>
+                  {% endif %}
+                  {% if contact.last_sender == user.pk %}
+                    {{ site_copy.messages_inbox.you }}
+                  {% endif %}
+                  {{ contact.preview }}
+                </div>
               </div>
             </a>
           {% empty %}
@@ -41,9 +50,13 @@
         {% if threads.has_other_pages %}
           <nav class="mail-pages"
                aria-label="{{ site_copy.messages_inbox.conversation_list_pages }}">
-            {% if threads.has_previous %}<a href="{% url 'inbox' %}?page={{ threads.previous_page_number }}">{{ site_copy.messages_inbox.previous }}</a>{% endif %}
+            {% if threads.has_previous %}
+              <a href="{% url 'inbox' %}?page={{ threads.previous_page_number }}">{{ site_copy.messages_inbox.previous }}</a>
+            {% endif %}
             <span>{{ threads.number }} / {{ threads.paginator.num_pages }}</span>
-            {% if threads.has_next %}<a href="{% url 'inbox' %}?page={{ threads.next_page_number }}">{{ site_copy.messages_inbox.next }}</a>{% endif %}
+            {% if threads.has_next %}
+              <a href="{% url 'inbox' %}?page={{ threads.next_page_number }}">{{ site_copy.messages_inbox.next }}</a>
+            {% endif %}
           </nav>
         {% endif %}
       </section>
