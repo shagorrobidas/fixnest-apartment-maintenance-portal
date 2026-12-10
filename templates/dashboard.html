@@ -2,7 +2,8 @@
 {% load rental_text %}
 {% block content %}
   {% if pending_document_count %}
-    <div class="warning"><a href="{% url 'my_profile' %}">{{ site_copy.dashboard.your_manager_requested }} {{ pending_document_count }} {% if pending_document_count == 1 %}{{ site_copy.dashboard.profile_item }}{% else %}{{ site_copy.dashboard.profile_items }}{% endif %}{{ site_copy.dashboard.view_requests }}</a>
+    <div class="warning">
+      <a href="{% url 'my_profile' %}">{{ site_copy.dashboard.your_manager_requested }} {{ pending_document_count }} {% if pending_document_count == 1 %}{{ site_copy.dashboard.profile_item }}{% else %}{{ site_copy.dashboard.profile_items }}{% endif %}{{ site_copy.dashboard.view_requests }}</a>
     </div>
   {% endif %}
   <section class="hero">
@@ -16,76 +17,97 @@
   <section class="panel">
     <div class="section-head">
       <h2>{{ site_copy.dashboard.notice_board }}</h2>
-      <div class="actions"><a href="{% url 'notice_library' %}">{% if user.role == 'manager' %}খসড়া ও আর্কাইভ{% else %}আর্কাইভ{% endif %}</a>
-      {% if user.role == 'manager' %}<a class="button"
-                                        href="{% url 'post_announcement' %}">{{ site_copy.dashboard.post_a_notice }}</a>{% endif %}</div>
+      <div class="actions">
+        <a href="{% url 'notice_library' %}">{% if user.role == 'manager' %}খসড়া ও আর্কাইভ{% else %}আর্কাইভ{% endif %}</a>
+        {% if user.role == 'manager' %}
+          <a class="button" href="{% url 'post_announcement' %}">{{ site_copy.dashboard.post_a_notice }}</a>
+        {% endif %}
+      </div>
     </div>
     {% for notice in announcements %}
       {% include 'notice_letter.html' %}
       {% if notice.requires_ack %}
-        {% if notice.author_id == user.pk %}<a href="{% url 'notice_receipts' notice.pk %}">পড়ার স্বীকৃতি দেখুন</a>
-      {% elif notice.confirmed %}
-        <p>আপনি পড়ার স্বীকৃতি দিয়েছেন।</p>
-      {% else %}
-        <form method="post"
-              action="{% url 'notice_ack' notice.pk %}">{% csrf_token %}<button class="button">পড়েছি</button>
-        </form>
+        {% if notice.author_id == user.pk %}
+          <a href="{% url 'notice_receipts' notice.pk %}">পড়ার স্বীকৃতি দেখুন</a>
+        {% elif notice.confirmed %}
+          <p>আপনি পড়ার স্বীকৃতি দিয়েছেন।</p>
+        {% else %}
+          <form method="post" action="{% url 'notice_ack' notice.pk %}">
+            {% csrf_token %}
+            <button class="button">পড়েছি</button>
+          </form>
+        {% endif %}
       {% endif %}
-    {% endif %}
-{% empty %}
-  <p>{{ site_copy.dashboard.no_notices_yet }}</p>
-{% endfor %}
-</section>
-<div class="stats">{% for label,value,key in cards %}<a class="stat" href="{% url 'tickets' %}?status={{ key }}"><span>{% interface_label label %}</span><strong>{{ value }}</strong><small>{{ site_copy.dashboard.view_tickets }}</small></a>{% endfor %}</div>
-{% if user.role == 'manager' %}
-  <div class="section-head panel">
-    <h2><a href="{% url 'people' %}">{{ site_copy.dashboard.people }}</a>
-    </h2>
-    {% include 'person_add_links.html' %}
-  </div>
-{% endif %}
-{% if user.role == 'manager' %}
-  <div class="section-head panel">
-    <h2><a href="{% url 'rental_board' %}">{{ site_copy.dashboard.to_let }}</a>
-    </h2>
-    <div class="actions"><a href="{% url 'rental_manage' %}">{{ site_copy.dashboard.manage_listings }}</a><a class="button" href="{% url 'rental_new' %}">{{ site_copy.dashboard.post_vacant_apartment }}</a>
-    </div>
-  </div>
-{% endif %}
-{% if occupancy_cards %}
-  <div class="section-head">
-    <h2>{{ site_copy.dashboard.unit_occupancy }}</h2>
-    <a href="{% url 'units' %}">{{ site_copy.dashboard.manage_units }}</a>
-  </div>
-  <div class="stats three">{% for label,value,key in occupancy_cards %}<a class="stat occupancy" href="{% url 'units' %}?kind={{ key }}"><span>{% interface_label label %}</span><strong>{{ value }}</strong><small>{{ site_copy.dashboard.view_units }}</small></a>{% endfor %}</div>
-{% endif %}
-{% if shared_jobs %}
-  <section class="panel">
-    <h2>সম্মিলিত মেরামতের কাজ</h2>
-    {% for job in shared_jobs %}
-      <p><a href="{% url 'incident_detail' job.pk %}">{{ job.title }}</a> · {{ job.building }} · {{ job.get_status_display }}</p>
+    {% empty %}
+      <p>{{ site_copy.dashboard.no_notices_yet }}</p>
     {% endfor %}
   </section>
-{% endif %}
-<div class="section-head">
-  <h2>{% if user.role == 'technician' %}{{ site_copy.dashboard.next_jobs }}{% else %}{{ site_copy.dashboard.needs_attention }}{% endif %}</h2>
-  <a href="{% url 'tickets' %}">{{ site_copy.dashboard.all_tickets }}</a>
-</div>
-<div class="panel flush">{% include 'ticket_rows.html' with rows=attention %}</div>
-{% if workload %}
-  <div class="section-head">
-    <h2>{{ site_copy.dashboard.technician_workload }}</h2>
-  </div>
-  <div class="panel list">
-    {% for p in workload %}
-      <div>
-        <strong>{{ p }}</strong> · {{ p.specialty|default:site_copy.dashboard.general_maintenance }} <span class="badge">{{ p.jobs }} {{ site_copy.dashboard.active }}</span>
-      </div>
+  <div class="stats">
+    {% for label,value,key in cards %}
+      <a class="stat" href="{% url 'tickets' %}?status={{ key }}">
+        <span>{% interface_label label %}</span>
+        <strong>{{ value }}</strong>
+        <small>{{ site_copy.dashboard.view_tickets }}</small>
+      </a>
     {% endfor %}
   </div>
-{% endif %}
-<div class="section-head">
-  <h2>{{ site_copy.dashboard.recent_activity }}</h2>
-</div>
-<div class="panel flush">{% include 'ticket_rows.html' %}</div>
+  {% if user.role == 'manager' %}
+    <div class="section-head panel">
+      <h2><a href="{% url 'people' %}">{{ site_copy.dashboard.people }}</a></h2>
+      {% include 'person_add_links.html' %}
+    </div>
+  {% endif %}
+  {% if user.role == 'manager' %}
+    <div class="section-head panel">
+      <h2><a href="{% url 'rental_board' %}">{{ site_copy.dashboard.to_let }}</a></h2>
+      <div class="actions">
+        <a href="{% url 'rental_manage' %}">{{ site_copy.dashboard.manage_listings }}</a>
+        <a class="button" href="{% url 'rental_new' %}">{{ site_copy.dashboard.post_vacant_apartment }}</a>
+      </div>
+    </div>
+  {% endif %}
+  {% if occupancy_cards %}
+    <div class="section-head">
+      <h2>{{ site_copy.dashboard.unit_occupancy }}</h2>
+      <a href="{% url 'units' %}">{{ site_copy.dashboard.manage_units }}</a>
+    </div>
+    <div class="stats three">
+      {% for label,value,key in occupancy_cards %}
+        <a class="stat occupancy" href="{% url 'units' %}?kind={{ key }}">
+          <span>{% interface_label label %}</span>
+          <strong>{{ value }}</strong>
+          <small>{{ site_copy.dashboard.view_units }}</small>
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% if shared_jobs %}
+    <section class="panel">
+      <h2>সম্মিলিত মেরামতের কাজ</h2>
+      {% for job in shared_jobs %}
+        <p><a href="{% url 'incident_detail' job.pk %}">{{ job.title }}</a> · {{ job.building }} · {{ job.get_status_display }}</p>
+      {% endfor %}
+    </section>
+  {% endif %}
+  <div class="section-head">
+    <h2>{% if user.role == 'technician' %}{{ site_copy.dashboard.next_jobs }}{% else %}{{ site_copy.dashboard.needs_attention }}{% endif %}</h2>
+    <a href="{% url 'tickets' %}">{{ site_copy.dashboard.all_tickets }}</a>
+  </div>
+  <div class="panel flush">{% include 'ticket_rows.html' with rows=attention %}</div>
+  {% if workload %}
+    <div class="section-head">
+      <h2>{{ site_copy.dashboard.technician_workload }}</h2>
+    </div>
+    <div class="panel list">
+      {% for p in workload %}
+        <div>
+          <strong>{{ p }}</strong> · {{ p.specialty|default:site_copy.dashboard.general_maintenance }} <span class="badge">{{ p.jobs }} {{ site_copy.dashboard.active }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+  <div class="section-head">
+    <h2>{{ site_copy.dashboard.recent_activity }}</h2>
+  </div>
+  <div class="panel flush">{% include 'ticket_rows.html' %}</div>
 {% endblock %}
