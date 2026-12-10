@@ -1,3 +1,11 @@
 {% if page_obj.paginator.num_pages > 1 %}
-  <div class="pagination">{% if page_obj.has_previous %}<a href="{% querystring page=page_obj.previous_page_number %}">{{ site_copy.paging.previous }}</a>{% endif %}<span>{{ site_copy.paging.page }} {{ page_obj.number }} {{ site_copy.paging.of }} {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="{% querystring page=page_obj.next_page_number %}">{{ site_copy.paging.next }}</a>{% endif %}</div>
+  <nav class="pagination" aria-label="Pagination">
+    {% if page_obj.has_previous %}
+      <a href="{% querystring page=page_obj.previous_page_number %}">{{ site_copy.paging.previous }}</a>
+    {% endif %}
+    <span>{{ site_copy.paging.page }} {{ page_obj.number }} {{ site_copy.paging.of }} {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a href="{% querystring page=page_obj.next_page_number %}">{{ site_copy.paging.next }}</a>
+    {% endif %}
+  </nav>
 {% endif %}
