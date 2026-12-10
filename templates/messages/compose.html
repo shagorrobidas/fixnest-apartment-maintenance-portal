@@ -12,9 +12,15 @@
           action="{% url 'compose_message' %}">
       {% csrf_token %}
       {{ form.non_field_errors }}
-      <div class="mail-field">{{ form.recipient.label_tag }}{{ form.recipient }}{{ form.recipient.errors }}</div>
-      <div class="mail-field">{{ form.body.label_tag }}{{ form.body }}{{ form.body.errors }}</div>
-      <button class="button">{{ site_copy.messages_compose.send_message }} <span aria-hidden="true">↗</span></button>
+      <div class="mail-field">
+        {{ form.recipient.label_tag }}{{ form.recipient }}{{ form.recipient.errors }}
+      </div>
+      <div class="mail-field">
+        {{ form.body.label_tag }}{{ form.body }}{{ form.body.errors }}
+      </div>
+      <button class="button">
+        {{ site_copy.messages_compose.send_message }} <span aria-hidden="true">↗</span>
+      </button>
     </form>
   {% else %}
     <p class="mail-unavailable">{{ site_copy.messages_compose.you_have_no_available_contacts_in_your_building_or_assigned_tick }}</p>
