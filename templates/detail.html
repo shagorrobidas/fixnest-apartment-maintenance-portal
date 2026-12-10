@@ -1,67 +1,97 @@
 {% extends 'base.html' %}
 {% load rental_text %}
-{% block content %}<a class="back" href="{% url 'tickets' %}">{{ site_copy.detail.back_to_requests }}</a>
-<div class="detail-grid">
-  <div>
-    <section class="panel">
-      <div class="actions"><span class="kicker">{{ ticket.reference }}</span><span class="badge {{ ticket.status }}">{% interface_label ticket.get_status_display %}</span><span class="badge {{ ticket.priority }}">{% interface_label ticket.get_priority_display %}</span>{% if ticket.needs_info %}<span class="badge urgent">{{ site_copy.detail.information_requested }}</span>{% endif %}</div>
-      <h1>{{ ticket.title }}</h1>
-      <p class="muted">{{ ticket.category }} · {{ ticket.unit }}</p>
-      <div class="description">{% if ticket.description_html %}{{ ticket.description_html|rental_html }}{% else %}{{ ticket.description|linebreaksbr }}{% endif %}</div>
-      <dl class="facts">
-        <div>
-          <dt>{{ site_copy.detail.reported_by }}</dt>
-          <dd>
-            {{ ticket.reporter }}
-          </dd>
-        </div>
-        <div>
-          <dt>{{ site_copy.detail.technician }}</dt>
-          <dd>
-            {{ ticket.assignee|default:site_copy.detail.not_assigned }}
-          </dd>
-        </div>
-        <div>
-          <dt>{{ site_copy.detail.due_date }}</dt>
-          <dd>
-            {{ ticket.due_at|date:"d M Y, H:i"|default:site_copy.detail.not_set }}
-          </dd>
-        </div>
-      </dl>
-    </section>
-    {% if photos %}
+{% block content %}
+  <a class="back" href="{% url 'tickets' %}">{{ site_copy.detail.back_to_requests }}</a>
+  <div class="detail-grid">
+    <div>
       <section class="panel">
-        <h2>{{ site_copy.detail.repair_evidence }}</h2>
-        <div class="photos">{% for p in photos %}<figure><a href="{% url 'photo' p.pk %}"><img src="{% url 'photo' p.pk %}"
-                                                                                               alt="{% interface_label p.label %} {{ site_copy.detail.repair_evidence_alt }}"
-                                                                                               loading="lazy"></a><figcaption>{% interface_label p.label %} · {{ p.created_at|date:"d M, H:i" }}</figcaption></figure>{% endfor %}</div>
+        <div class="actions">
+          <span class="kicker">{{ ticket.reference }}</span>
+          <span class="badge {{ ticket.status }}">{% interface_label ticket.get_status_display %}</span>
+          <span class="badge {{ ticket.priority }}">{% interface_label ticket.get_priority_display %}</span>
+          {% if ticket.needs_info %}
+            <span class="badge urgent">{{ site_copy.detail.information_requested }}</span>
+          {% endif %}
+        </div>
+        <h1>{{ ticket.title }}</h1>
+        <p class="muted">{{ ticket.category }} · {{ ticket.unit }}</p>
+        <div class="description">
+          {% if ticket.description_html %}
+            {{ ticket.description_html|rental_html }}
+          {% else %}
+            {{ ticket.description|linebreaksbr }}
+          {% endif %}
+        </div>
+        <dl class="facts">
+          <div>
+            <dt>{{ site_copy.detail.reported_by }}</dt>
+            <dd>{{ ticket.reporter }}</dd>
+          </div>
+          <div>
+            <dt>{{ site_copy.detail.technician }}</dt>
+            <dd>{{ ticket.assignee|default:site_copy.detail.not_assigned }}</dd>
+          </div>
+          <div>
+            <dt>{{ site_copy.detail.due_date }}</dt>
+            <dd>{{ ticket.due_at|date:"d M Y, H:i"|default:site_copy.detail.not_set }}</dd>
+          </div>
+        </dl>
       </section>
-    {% endif %}
-    <section class="panel">
-      <h2>{{ site_copy.detail.activity_timeline }}</h2>
-      <ol class="timeline">
-        {% for e in events %}
-          <li><strong>{% interface_label e.label %}</strong>{% if e.internal %} <span class="badge">{{ site_copy.detail.internal }}</span>{% endif %}<small>{{ e.actor }} · {{ e.created_at|date:"d M Y, H:i" }}{% if e.from_status %} · {% interface_label e.from_status as display_label %}{{ display_label|capfirst }} → {% interface_label e.to_status as display_label %}{{ display_label|capfirst }}{% endif %}</small>{% if e.note %}
-            <p>{{ e.note|linebreaksbr }}</p>
+      {% if photos %}
+        <section class="panel">
+          <h2>{{ site_copy.detail.repair_evidence }}</h2>
+          <div class="photos">
+            {% for p in photos %}
+              <figure>
+                <a href="{% url 'photo' p.pk %}">
+                  <img src="{% url 'photo' p.pk %}"
+                       alt="{% interface_label p.label %} {{ site_copy.detail.repair_evidence_alt }}"
+                       loading="lazy">
+                </a>
+                <figcaption>{% interface_label p.label %} · {{ p.created_at|date:"d M, H:i" }}</figcaption>
+              </figure>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+      <section class="panel">
+        <h2>{{ site_copy.detail.activity_timeline }}</h2>
+        <ol class="timeline">
+          {% for e in events %}
+            <li>
+              <strong>{% interface_label e.label %}</strong>{% if e.internal %} <span class="badge">{{ site_copy.detail.internal }}</span>{% endif %}
+              <small>{{ e.actor }} · {{ e.created_at|date:"d M Y, H:i" }}{% if e.from_status %} · {% interface_label e.from_status as display_label %}{{ display_label|capfirst }} → {% interface_label e.to_status as display_label %}{{ display_label|capfirst }}{% endif %}</small>
+              {% if e.note %}
+                <p>{{ e.note|linebreaksbr }}</p>
+              {% endif %}
+            </li>
+          {% empty %}
+            <li>{{ site_copy.detail.no_activity_yet }}</li>
+          {% endfor %}
+        </ol>
+      </section>
+    </div>
+    <aside class="panel action-panel">
+      <h2>{{ site_copy.detail.next_actions }}</h2>
+      {% if can_group %}
+        <a href="{% url 'incident_create' ticket.pk %}">একই সমস্যার রিপোর্ট যুক্ত করুন</a>
+      {% endif %}
+      {% if ticket.incident_id %}
+        {% if user.role == 'resident' %}
+          <p>এই রিপোর্টের মেরামত সম্মিলিত কাজের অন্তর্ভুক্ত।</p>
+        {% else %}
+          <a href="{% url 'incident_detail' ticket.incident_id %}">সম্মিলিত কাজ: {{ ticket.incident.title }}</a>
         {% endif %}
-      </li>
-    {% empty %}
-      <li>{{ site_copy.detail.no_activity_yet }}</li>
-    {% endfor %}
-  </ol>
-</section>
-</div>
-<aside class="panel action-panel">
-  <h2>{{ site_copy.detail.next_actions }}</h2>
-  {% if can_group %}<a href="{% url 'incident_create' ticket.pk %}">একই সমস্যার রিপোর্ট যুক্ত করুন</a>{% endif %}
-  {% if ticket.incident_id %}
-    {% if user.role == 'resident' %}
-      <p>এই রিপোর্টের মেরামত সম্মিলিত কাজের অন্তর্ভুক্ত।</p>
-    {% else %}<a href="{% url 'incident_detail' ticket.incident_id %}">সম্মিলিত কাজ: {{ ticket.incident.title }}</a>{% endif %}{% endif %}
-  {% if can_edit %}<a href="{% url 'edit_ticket' ticket.pk %}">{{ site_copy.detail.edit_request }}</a>{% endif %}{% for key,label in actions %}<a class="{% if key == 'cancel' %}danger{% endif %}"
-                                                                                                                                                  href="{% url 'action' ticket.pk key %}">{% interface_label label %} →</a>{% empty %}
-  <p class="muted">{{ site_copy.detail.no_actions_available }}</p>
-{% endfor %}
-</aside>
-</div>
+      {% endif %}
+      {% if can_edit %}
+        <a href="{% url 'edit_ticket' ticket.pk %}">{{ site_copy.detail.edit_request }}</a>
+      {% endif %}
+      {% for key,label in actions %}
+        <a class="{% if key == 'cancel' %}danger{% endif %}"
+           href="{% url 'action' ticket.pk key %}">{% interface_label label %} →</a>
+      {% empty %}
+        <p class="muted">{{ site_copy.detail.no_actions_available }}</p>
+      {% endfor %}
+    </aside>
+  </div>
 {% endblock %}
