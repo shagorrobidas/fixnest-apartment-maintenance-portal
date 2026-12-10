@@ -1,0 +1,31 @@
+{% extends "admin/index.html" %}
+{% load unfold %}
+{% block content %}
+  {% if request.user.is_superuser %}
+    <div class="flex flex-col lg:flex-row gap-4 mb-6">
+      {% url 'admin:portal_sitetext_changelist' as copy_url %}
+      {% component "unfold/components/card.html" with title=site_copy.administration.website_text title_icon="edit_note" href=copy_url %}
+      {{ site_copy.administration.website_text_help }}
+  {% endcomponent %}
+  {% url 'admin:portal_rentallisting_changelist' as listings_url %}
+  {% component "unfold/components/card.html" with title=site_copy.administration.apartments title_icon="apartment" href=listings_url %}
+  {{ site_copy.administration.apartments_help }}
+{% endcomponent %}
+{% url 'admin:portal_contactenquiry_changelist' as enquiries_url %}
+{% component "unfold/components/card.html" with title=site_copy.administration.enquiries title_icon="inbox" href=enquiries_url %}
+{{ site_copy.administration.enquiries_help }}
+{% endcomponent %}
+</div>
+{% endif %}
+{% if show_university_demo_seed %}
+  <form class="flex flex-col items-start gap-2 mb-6"
+        method="post"
+        action="{% url 'admin_seed_university_demo' %}">
+    {% csrf_token %}
+    <button class="bg-primary-600 hover:bg-primary-700 text-white font-medium px-4 py-2 rounded-default"
+            type="submit">Seed university demo data</button>
+    <p>Add fictional presentation records to this local database.</p>
+  </form>
+{% endif %}
+{{ block.super }}
+{% endblock %}

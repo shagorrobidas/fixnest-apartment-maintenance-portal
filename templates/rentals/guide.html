@@ -1,0 +1,58 @@
+{% extends 'rentals/public.html' %}
+{% block title %}{{ site_copy.rentals_guide.rental_guide_fixnest }}{% endblock %}
+{% block description %}{{ site_copy.rentals_guide.a_guide_to_renting_at_fixnest_housing_society_including_monthly_ }}{% endblock %}
+{% block content %}
+  <header class="rental-page-head">
+    <h1>{{ site_copy.rentals_guide.rental_guide }}</h1>
+    <p>{{ site_copy.rentals_guide.from_comparing_monthly_costs_to_arranging_your_first_visit }}</p>
+  </header>
+  <div class="guide-layout">
+    <nav class="guide-index"
+         aria-label="{{ site_copy.rentals_guide.in_this_guide }}">
+      <a href="#about">{{ site_copy.rentals_guide.about_fixnest }}</a>
+      <a href="#viewings">{{ site_copy.rentals_guide.arrange_a_viewing }}</a>
+      <a href="#faq">{{ site_copy.rentals_guide.common_questions }}</a>
+      <a href="#privacy">{{ site_copy.rentals_guide.viewing_privacy }}</a>
+    </nav>
+    <div class="guide-copy">
+      <section id="about">
+        <h2>{{ site_copy.rentals_guide.about_fixnest }}</h2>
+        <p>{{ site_copy.rentals_guide.fixnest_is_the_housing_societys_apartment_and_maintenance_portal }} <a href="{% url 'rental_board' %}#listings">{{ site_copy.rentals_guide.browse_apartments }}</a> {{ site_copy.rentals_guide.and_request_a_viewing }}</p>
+        <p>{{ site_copy.rentals_guide.residents_and_technicians_can }} <a href="{% url 'login' %}">{{ site_copy.rentals_guide.sign_in }}</a> {{ site_copy.rentals_guide.to_follow_maintenance_tickets_and_messages }}</p>
+      </section>
+      <section id="viewings">
+        <h2>{{ site_copy.rentals_guide.arrange_a_viewing }}</h2>
+        <ol>
+          <li><strong>{{ site_copy.rentals_guide.choose_an_apartment }}</strong> {{ site_copy.rentals_guide.filter_by_building_monthly_budget_bedrooms_or_move_in_date }}</li>
+          <li><strong>{{ site_copy.rentals_guide.check_the_terms }}</strong> {{ site_copy.rentals_guide.open_the_listing_for_its_monthly_charges_deposit_amenities_and_a }}</li>
+          <li><strong>{{ site_copy.rentals_guide.request_a_visit }}</strong> {{ site_copy.rentals_guide.enter_your_name_phone_number_and_preferred_time_in_dhaka_the_bui }}</li>
+        </ol>
+        <a href="{% url 'rental_contacts' %}#viewing-contacts">{{ site_copy.rentals_guide.find_the_viewing_contact_for_an_apartment }}</a>
+      </section>
+      <section id="faq">
+        <h2>{{ site_copy.rentals_guide.common_questions }}</h2>
+        <details>
+          <summary>{{ site_copy.rentals_guide.what_does_the_monthly_price_include }}</summary>
+          <p>{{ site_copy.rentals_guide.the_listing_shows_base_rent_plus_the_monthly_service_charge_open }}</p>
+        </details>
+        <details>
+          <summary>{{ site_copy.rentals_guide.do_i_need_a_fixnest_account_to_book_a_visit }}</summary>
+          <p>{{ site_copy.rentals_guide.you_can_send_a_viewing_request_directly_from_a_public_listing_ch }}</p>
+        </details>
+        <details>
+          <summary>{{ site_copy.rentals_guide.how_can_i_change_my_viewing_time }}</summary>
+          <p>{{ site_copy.rentals_guide.call_the_contact_on_the_apartment_listing_to_arrange_a_different }} <a href="{% url 'rental_contacts' %}#viewing-contacts">{{ site_copy.rentals_guide.viewing_contacts }}</a>.</p>
+        </details>
+        <details>
+          <summary>{{ site_copy.rentals_guide.who_can_post_an_apartment }}</summary>
+          <p>{{ site_copy.rentals_guide.a_signed_in_manager_can_post_a_vacant_unit_in_a_building_they_ma }}</p>
+        </details>
+      </section>
+      <section id="privacy">
+        <h2>{{ site_copy.rentals_guide.viewing_privacy }}</h2>
+        <p>{{ site_copy.rentals_guide.when_you_request_a_visit_fixnest_saves_your_name_phone_number_ch }}</p>
+        <p>{{ site_copy.rentals_guide.your_request_and_phone_number_are_kept_off_the_public_listing_th }}</p>
+      </section>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block extra_head %}{{ form.media }}{% endblock %}
+{% block title %}{% if listing.pk %}{{ site_copy.rentals_editor.edit_listing }}{% else %}{{ site_copy.rentals_editor.post_apartment }}{% endif %} {{ site_copy.rentals_editor.to_let }}{% endblock %}
+{% block content %}
+  {% form_wording form %}
+  <div class="profile-page profile-editor">
+    <a class="back" href="{% url 'rental_manage' %}">{{ site_copy.rentals_editor.manage_listings }}</a>
+    <h1>{% if listing.pk %}{{ site_copy.rentals_editor.edit_listing }}{% else %}{{ site_copy.rentals_editor.post_vacant_apartment }}{% endif %}</h1>
+    {% if not form.fields.unit.queryset.exists and not form.is_bound %}
+      <p class="panel">{{ site_copy.rentals_editor.no_active_vacant_unit_is_available_to_post_in_your_buildings }} <a href="{% url 'units' %}">{{ site_copy.rentals_editor.view_units }}</a></p>
+    {% else %}
+      <p class="muted">{{ site_copy.rentals_editor.listing_details_media_and_the_viewing_contact_will_be_publicly_v }}</p>
+      <form method="post"
+            novalidate
+            enctype="multipart/form-data"
+            class="person-form">
+        {% csrf_token %}{{ form.revision }}{{ form.revision.errors }}{{ form.non_field_errors }}
+        {% if form.conflicting_fields %}<p>{{ site_copy.rentals_editor.saved_fields_that_differ_from_your_submission }} {{ form.conflicting_fields|join:", " }}.</p>{% endif %}
+        {% if listing.pk and form.non_field_errors %}<a href="{% url 'rental_edit' listing.pk %}">{{ site_copy.rentals_editor.reload_saved_listing }}</a>{% endif %}
+        {% for title, fields in form.sections %}
+          <section class="profile-card">
+            <h2>{% interface_label title %}</h2>
+            <div class="person-fields">
+              {% for field in fields %}<div{% if field.name == 'description' or field.name == 'conditions' %} class="rich-field"{% endif %}>{{ field.label_tag }}{{ field }}{{ field.errors }}
+              {% if field.help_text %}<small id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>{% endif %}
+              {% if field.name == 'photo_upload' and listing.cover %}<small>{{ site_copy.rentals_editor.current_photo_is_on_file_upload_to_replace_it }}</small>{% endif %}
+              {% if field.name == 'gallery_uploads' and listing.pk %}
+                {% for photo in listing.gallery.all %}<label class="remove-gallery"><input type="checkbox" name="remove_photos" value="{{ photo.pk }}"> {{ site_copy.rentals_editor.remove_photo }} {{ forloop.counter }}
+                  <img width="64"
+                       height="48"
+                       alt=""
+                       src="{% if listing.draft %}{% url 'preview_gallery' listing.pk photo.pk %}{% else %}{% url 'rental_gallery' listing.pk photo.pk %}{% endif %}">
+                  </label>
+                {% endfor %}
+                {{ form.remove_photos.errors }}
+              {% endif %}
+              {% if field.name == 'video_upload' and listing.video %}<small>{{ site_copy.rentals_editor.current_video_is_on_file_upload_to_replace_it }}</small>{% endif %}
+              </div>
+        {% endfor %}
+      </div>
+      </section>
+    {% endfor %}
+    <section class="profile-card">
+      <h2>{{ site_copy.rentals_editor.frequently_asked_questions }}</h2>
+      {{ faqs.management_form }}{{ faqs.non_form_errors }}
+      <div id="rental-faqs">{% for faq in faqs %}<div class="faq-form">{% form_wording faq %}{{ faq.as_p }}</div>{% endfor %}</div>
+      <template id="rental-faq-template"><div class="faq-form">{% with empty=faqs.empty_form %}{% form_wording empty %}{{ empty.as_p }}{% endwith %}</div></template>
+      <button type="button"
+              id="add-rental-faq"
+              class="text"
+              hidden>{{ site_copy.rentals_editor.add_another_question }}</button>
+    </section>
+    <div class="editor-actions"><a href="{% url 'rental_manage' %}">{{ site_copy.rentals_editor.cancel }}</a>
+      {% if not listing.pk or listing.draft %}
+        <button type="submit"
+                name="intent"
+                value="draft"
+                formnovalidate>{{ site_copy.rentals_editor.save_draft }}</button>
+        <button type="submit"
+                name="intent"
+                value="preview"
+                formnovalidate>{{ site_copy.rentals_editor.save_preview }}</button>
+      {% endif %}
+      <button class="button" name="intent" value="publish">{% if listing.pk and listing.published %}{{ site_copy.rentals_editor.save_changes }}{% else %}{{ site_copy.rentals_editor.publish_listing }}{% endif %}</button></div>
+  </form>
+  <script defer src="{% static 'rental-faqs.js' %}"></script>
+{% endif %}
+</div>
+{% endblock %}

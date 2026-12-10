@@ -1,0 +1,8 @@
+{% if user.is_authenticated and user.role == 'manager' %}
+  <a href="{% url 'dashboard' %}">{{ site_copy.rentals_account_links.dashboard }}</a>
+  <a class="button" href="{% url 'rental_new' %}">{{ site_copy.rentals_account_links.post_apartment }}</a>
+{% elif user.is_authenticated %}
+  <a href="{% url 'my_profile' %}">{{ site_copy.rentals_account_links.my_profile }}</a>
+{% else %}
+  <a href="{% url 'login' %}">{{ site_copy.rentals_account_links.member_sign_in }} <span aria-hidden="true">→</span></a>
+{% endif %}

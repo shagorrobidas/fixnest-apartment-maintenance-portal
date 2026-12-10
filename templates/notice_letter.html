@@ -1,0 +1,21 @@
+{% load rental_text %}
+<article class="notice-letter" lang="bn">
+  <div class="notice-letterhead">
+    <strong>{{ notice.issuing_office|default:"FixNest · ভবন ব্যবস্থাপনা দপ্তর" }}</strong>
+    <div>বিজ্ঞপ্তি</div>
+  </div>
+  <div class="notice-meta">
+    <span>স্মারক নং {% if notice.pk %}<bdi>FN/{{ notice.publish_at|date:"Y" }}/{{ notice.pk|stringformat:"04d" }}</bdi>{% else %}প্রকাশের সময় যুক্ত হবে{% endif %}</span>
+    <span>প্রকাশের তারিখ <time datetime="{{ notice.publish_at|date:'c' }}">{{ notice.publish_at|date:"d-m-Y" }}</time></span>
+  </div>
+  {% if notice.expires_at %}<p>মেয়াদ শেষ: {{ notice.expires_at|date:"d-m-Y, H:i" }}</p>{% endif %}
+  {% if notice.addressee %}<p>প্রাপক: {{ notice.addressee }}</p>{% endif %}
+  <h3>বিষয়: {{ notice.title }}</h3>
+  <div class="notice-body">{{ notice.message|rental_html }}</div>
+  <div class="notice-signature">
+    <small>জারিকারী</small>
+    <strong>{{ notice.signed_by|default:notice.author }}</strong>
+    <span>ভবন ব্যবস্থাপক</span>
+    {% if notice.contact %}<span>যোগাযোগ: {{ notice.contact }}</span>{% endif %}
+  </div>
+</article>

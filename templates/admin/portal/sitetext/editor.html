@@ -1,0 +1,32 @@
+{% extends "admin/change_form.html" %}
+{% load static admin_urls %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet"
+                                             href="{% static 'admin-website-text.css' %}">{% endblock %}
+{% block field_sets %}
+  {% with ui=site_copy.text_editor field=adminform.form.replacement %}
+    {% url 'admin:portal_sitetext_changelist' as home %}
+    <div class="copy-desk desk-editor" lang="bn">
+      <a class="desk-back"
+         href="{% if preserved_filters %}{% add_preserved_filters home %}{% else %}{{ home }}?page_area={{ original.section|urlencode }}{% endif %}">← {{ ui.cancel }}</a>
+      <header class="desk-heading">
+        <h1>{{ ui.edit_title }}</h1>
+        <p>{{ ui.area }} · {{ page_title }}</p>
+      </header>
+      <section class="desk-baseline">
+        <h2>{{ ui.original }}</h2>
+        <p>{{ original.original }}</p>
+      </section>
+      <div class="desk-write">
+        <label for="{{ field.id_for_label }}">{{ ui.new }}</label>
+        <p id="copy-help">{{ ui.save_help }}</p>
+        <textarea id="{{ field.id_for_label }}"
+                  name="{{ field.html_name }}"
+                  rows="5"
+                  aria-describedby="copy-help"{% if field.errors %} aria-invalid="true"{% endif %}>{{ field.value|default_if_none:"" }}</textarea>
+        {{ field.errors }}
+        <button class="desk-button" type="submit" name="_save">{{ ui.publish }}</button>
+      </div>
+    </div>
+  {% endwith %}
+{% endblock %}
+{% block footer %}{% endblock %}

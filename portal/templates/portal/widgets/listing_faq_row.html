@@ -1,0 +1,17 @@
+<fieldset class="border border-base-200 rounded-default p-4 mb-3 dark:border-base-700">
+  <label class="block mb-3">
+    Question
+    <input class="block w-full rounded-default border border-base-300 p-2 dark:border-base-700"
+           name="{{ name }}_question"
+           maxlength="180"
+           value="{{ question }}">
+  </label>
+  <label class="block mb-3">
+    Answer
+    <textarea class="block w-full rounded-default border border-base-300 p-2 dark:border-base-700"
+              name="{{ name }}_answer"
+              rows="3"
+              maxlength="1000">{{ answer }}</textarea>
+  </label>
+  <button class="text-red-600" type="button" data-faq-remove hidden>Remove question</button>
+</fieldset>

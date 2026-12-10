@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+  <a href="{% url 'tickets' %}">← সকল রিপোর্ট</a>
+  <h1>সম্মিলিত মেরামতের কাজ</h1>
+  <section class="panel list">
+    {% for job in page_obj %}
+      <div><strong><a href="{% url 'incident_detail' job.pk %}">{{ job.title }}</a></strong>
+        <p>{{ job.building }} · {{ job.assignee }} · {{ job.total }}টি রিপোর্ট · {{ job.get_status_display }}</p>
+      </div>
+{% empty %}<p>এখনো কোনো সম্মিলিত কাজ নেই।</p>{% endfor %}
+{% include 'paging.html' %}
+  </section>
+{% endblock %}

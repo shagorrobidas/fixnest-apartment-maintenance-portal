@@ -1,0 +1,148 @@
+{% extends 'rentals/public.html' %}
+{% load rental_text %}
+{% block title %}{{ listing.title|default:site_copy.rentals_detail.draft }} {{ site_copy.rentals_detail.to_let }}{% endblock %}
+{% block description %}{{ listing.title }} {{ site_copy.rentals_detail.in }} {{ listing.unit.building }}{{ site_copy.rentals_detail.see_rent_apartment_details_and_viewing_contacts }}{% endblock %}
+{% block content %}
+  {% form_wording viewing_form %}
+  {% if preview %}
+    <div class="warning"><strong>{{ site_copy.rentals_detail.private_draft_preview }}</strong> <a href="{% url 'rental_edit' listing.pk %}">{{ site_copy.rentals_detail.continue_editing_and_publish }}</a>
+    </div>
+  {% endif %}
+  <a class="back" href="{% url 'rental_board' %}">{{ site_copy.rentals_detail.apartments_to_let }}</a>
+  <header class="section-head">
+    <h1>{{ listing.title|default:site_copy.rentals_detail.untitled_apartment }}</h1>
+  {% if can_manage and not preview %}<a href="{% url 'rental_edit' listing.pk %}">{{ site_copy.rentals_detail.edit_listing }}</a>{% endif %}</header>
+  <p>{{ listing.unit }} {{ site_copy.rentals_detail.floor }} {{ listing.unit.floor }} · {{ listing.address }}</p>
+  <section class="viewing-strip">
+    <div><strong>{% if listing.monthly_total %}৳{{ listing.monthly_total }} {{ site_copy.rentals_detail.month }}{% else %}{{ site_copy.rentals_detail.rent_pending }}{% endif %}</strong><small>{{ site_copy.rentals_detail.including_service_charge_available }} {{ listing.available_from|date:"j M Y"|default:"—" }}</small>
+    </div>
+    <div class="actions">{% if listing.viewing_phone_uri %}<a class="button" href="{{ listing.viewing_phone_uri }}">{{ site_copy.rentals_detail.call_for_a_viewing }}</a>{% endif %}{% if not preview %}<a href="#viewing">{{ site_copy.rentals_detail.request_a_visit }}</a>{% endif %}</div>
+  </section>
+  <div class="detail-grid">
+    <div>
+      {% if listing.cover %}
+        <img class="rental-cover"
+             src="{% if preview %}{% url 'preview_media' listing.pk 'photo' %}{% else %}{% url 'rental_media' listing.pk 'photo' %}{% endif %}"
+             alt="{{ listing.title }}">
+      {% endif %}
+      <section class="panel">
+        <h2>{{ site_copy.rentals_detail.apartment_details }}</h2>
+        <dl class="facts">
+          <div>
+            <dt>{{ site_copy.rentals_detail.bedrooms }}</dt>
+            <dd>
+              {{ listing.bedrooms|default_if_none:"—" }}
+            </dd>
+          </div>
+          <div>
+            <dt>{{ site_copy.rentals_detail.bathrooms }}</dt>
+            <dd>
+              {{ listing.bathrooms|default_if_none:"—" }}
+            </dd>
+          </div>
+          <div>
+            <dt>{{ site_copy.rentals_detail.area_sq_ft }}</dt>
+            <dd>
+              {{ listing.area_sqft|default_if_none:"—" }}
+            </dd>
+          </div>
+        </dl>
+        <div>{{ listing.description|rental_html }}</div>
+        {% if listing.amenities %}
+          <h2>{{ site_copy.rentals_detail.amenities }}</h2>
+          <p>{{ listing.amenities|linebreaksbr }}</p>
+        {% endif %}
+        <h2>{{ site_copy.rentals_detail.rental_terms }}</h2>
+        <div>{{ listing.conditions|rental_html }}</div>
+      </section>
+      {% if listing.gallery.all %}
+        <section class="panel">
+          <h2>{{ site_copy.rentals_detail.photo_gallery }}</h2>
+          <div class="public-gallery">
+            {% for photo in listing.gallery.all %}
+              {% if preview %}
+                {% url 'preview_gallery' listing.pk photo.pk as photo_url %}
+              {% else %}
+                {% url 'rental_gallery' listing.pk photo.pk as photo_url %}
+              {% endif %}
+              <a href="{{ photo_url }}">
+                <img src="{{ photo_url }}"
+                     alt="{{ site_copy.rentals_detail.apartment_photo }} {{ forloop.counter }}"
+                     loading="lazy">
+              </a>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+      {% if listing.video %}
+        <section class="panel">
+          <h2>{{ site_copy.rentals_detail.video_walkthrough }}</h2>
+          <video controls
+                 playsinline
+                 preload="metadata"
+                 class="rental-video"
+                 src="{% if preview %}{% url 'preview_media' listing.pk 'video' %}{% else %}{% url 'rental_media' listing.pk 'video' %}{% endif %}">
+          </video>
+        </section>
+      {% endif %}
+      {% if listing.faqs %}
+        <section class="panel">
+          <h2>{{ site_copy.rentals_detail.frequently_asked_questions }}</h2>
+          {% for faq in listing.faqs %}<details class="rental-faq"><summary>{{ faq.question }}</summary>
+            <p>{{ faq.answer|linebreaksbr }}</p>
+            </details>
+          {% endfor %}
+        </section>
+      {% endif %}
+    </div>
+    <aside>
+      <section class="panel rental-price">
+        <h2>{{ site_copy.rentals_detail.rent_and_contact }}</h2>
+        <dl class="profile-data">
+          <div>
+            <dt>{{ site_copy.rentals_detail.base_monthly_rent }}</dt>
+            <dd>
+              ৳{{ listing.monthly_rent|default_if_none:"—" }}
+            </dd>
+          </div>
+          <div>
+            <dt>{{ site_copy.rentals_detail.monthly_service_charge }}</dt>
+            <dd>
+              ৳{{ listing.service_charge }}
+            </dd>
+          </div>
+          <div>
+            <dt>{{ site_copy.rentals_detail.one_time_deposit }}</dt>
+            <dd>
+              ৳{{ listing.deposit }}
+            </dd>
+          </div>
+          {% if listing.viewing_hours %}
+            <div>
+              <dt>{{ site_copy.rentals_detail.viewing_hours }}</dt>
+              <dd>
+                {{ listing.viewing_hours }}
+              </dd>
+            </div>
+          {% endif %}
+          <div>
+            <dt>{{ site_copy.rentals_detail.viewing_contact }}</dt>
+            <dd>{{ listing.contact_name }}{% if listing.viewing_phone_uri %}<br>{{ listing.contact_phone }}{% endif %}</dd>
+          </div>
+        </dl>
+      </section>
+      {% if viewing_form %}
+        <section id="viewing" class="panel">
+          <h2>{{ site_copy.rentals_detail.request_a_visit_alt }}</h2>
+          <p>{{ site_copy.rentals_detail.your_details_go_to_the_building_manager_for_confirmation }}</p>
+          <form method="post"
+                action="{% url 'rental_detail' listing.pk %}#viewing"
+                class="person-form">{% csrf_token %}{{ viewing_form.as_p }}<button class="button">{{ site_copy.rentals_detail.request_viewing }}</button>
+          </form>
+          <a class="privacy-note"
+             href="{% url 'rental_guide' %}#privacy">{{ site_copy.rentals_detail.how_your_viewing_details_are_used }}</a>
+        </section>
+      {% endif %}
+    </aside>
+  </div>
+{% endblock %}
