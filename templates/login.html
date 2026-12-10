@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{{ site_copy.login.sign_in_fixnest }}{% endblock %}
+{% block content %}
+  {% form_wording form %}
+  <div class="login-grid">
+    <div class="login-hero">
+      <span class="kicker">{{ site_copy.login.fixnest_property_care }}</span>
+      <div class="building-art" aria-hidden="true">⌂</div>
+      <h1>
+        {{ site_copy.login.good_homes }}
+        <br>
+        {{ site_copy.login.better_upkeep }}
+      </h1>
+      <p>{{ site_copy.login.report_issues_coordinate_repairs_and_see_what_was_fixed_all_in_o }}</p>
+    </div>
+    <section class="panel login-form">
+      <span class="kicker">{{ site_copy.login.private_workspace }}</span>
+      <h2>{{ site_copy.login.welcome_back }}</h2>
+      <p>{{ site_copy.login.sign_in_with_your_fixnest_account }}</p>
+      <form method="post">{% csrf_token %}{{ form.as_p }}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button class="button">{{ site_copy.login.sign_in }}</button>
+      </form>
+      <p class="muted">{{ site_copy.login.need_an_account_contact_your_property_manager }}</p>
+      <a href="{% url 'rental_board' %}">{{ site_copy.login.browse_apartments_to_let }}</a>
+    </section>
+  </div>
+{% endblock %}

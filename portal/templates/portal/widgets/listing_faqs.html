@@ -1,0 +1,17 @@
+<div data-faq-editor data-limit="{{ widget.limit }}">
+  <div data-faq-rows>
+    {% for row in widget.value %}
+      {% include "portal/widgets/listing_faq_row.html" with name=widget.name question=row.question answer=row.answer only %}
+    {% endfor %}
+    {% if not widget.value %}
+      {% include "portal/widgets/listing_faq_row.html" with name=widget.name only %}
+    {% endif %}
+  </div>
+  <template>
+    {% include "portal/widgets/listing_faq_row.html" with name=widget.name only %}
+  </template>
+  <button class="font-medium text-primary-600"
+          type="button"
+          data-faq-add
+          hidden>Add question</button>
+</div>

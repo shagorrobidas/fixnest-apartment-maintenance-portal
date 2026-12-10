@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}<span class="kicker">{{ site_copy.reports.operations_insight }}</span>
+<h1>{{ site_copy.reports.maintenance_reports }}</h1>
+<form class="panel filters">
+  <label>
+    {{ site_copy.reports.from }}<input type="date" name="start" value="{{ request.GET.start }}">
+  </label>
+  <label>
+    {{ site_copy.reports.to }}<input type="date" name="end" value="{{ request.GET.end }}">
+  </label>
+  <button class="button">{{ site_copy.reports.apply }}</button>
+</form>
+<div class="panel">
+  <h2>{{ site_copy.reports.average_time_to_latest_resolution }}</h2>
+  <p>{{ avg_hours|default_if_none:"—" }}{% if avg_hours != None %} {{ site_copy.reports.hours }}{% endif %}</p>
+</div>
+<div class="report-grid">
+  <div class="panel flush scroll">
+    <table class="record-table" role="table">
+      <thead>
+        <tr>
+          <th>{{ site_copy.reports.category }}</th>
+          <th>{{ site_copy.reports.tickets }}</th>
+          <th>{{ site_copy.reports.closed }}</th>
+          <th>{{ site_copy.reports.reopened_now }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in by_category %}
+          <tr>
+            <td data-label="{{ site_copy.reports.category }}">
+              <div class="cell-value">{{ row.category__name }}</div>
+            </td>
+            <td data-label="{{ site_copy.reports.tickets }}">
+              <div class="cell-value">{{ row.total }}</div>
+            </td>
+            <td data-label="{{ site_copy.reports.closed }}">
+              <div class="cell-value">{{ row.closed }}</div>
+            </td>
+            <td data-label="{{ site_copy.reports.reopened_now }}">
+              <div class="cell-value">{{ row.reopened }}</div>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="4">{{ site_copy.reports.no_data }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="panel list">
+    <h2>{{ site_copy.reports.by_building }}</h2>
+    {% for row in by_building %}
+      <div><strong>{{ row.unit__building__name }}</strong> · {{ row.total }} {{ site_copy.reports.tickets_alt }}</div>
+    {% empty %}
+      <p>{{ site_copy.reports.no_data }}</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+  <a class="back" href="{% url 'dashboard' %}">{{ site_copy.form.back_to_overview }}</a>
+  <h1>নোটিশের তালিকা</h1>
+  {% if user.role == 'manager' %}
+    <section class="panel">
+      <div class="section-head"><h2>আমার খসড়া</h2><a href="{% url 'post_announcement' %}">নতুন নোটিশ</a></div>
+      {% for draft in drafts %}<p><a href="{% url 'notice_edit' draft.pk %}">{{ draft.data.title|default:"শিরোনামহীন খসড়া" }}</a> · {{ draft.updated_at|date:"d-m-Y, H:i" }}</p>
+  {% empty %}<p>কোনো খসড়া নেই।</p>{% endfor %}
+    </section>
+    <section class="panel">
+      <h2>নির্ধারিত প্রকাশ</h2>
+      {% for notice in scheduled %}<p>{{ notice.title }} · {{ notice.publish_at|date:"d-m-Y, H:i" }}</p>
+  {% empty %}<p>প্রকাশের অপেক্ষায় কোনো নোটিশ নেই।</p>{% endfor %}
+    </section>
+  {% endif %}
+  <section class="panel">
+    <h2>আর্কাইভ</h2>
+    {% for notice in archive %}
+      {% include 'notice_letter.html' %}
+      {% if notice.author_id == user.pk and notice.requires_ack %}<a href="{% url 'notice_receipts' notice.pk %}">পড়ার স্বীকৃতি দেখুন</a>{% endif %}
+{% empty %}<p>মেয়াদ শেষ হওয়া কোনো নোটিশ নেই।</p>{% endfor %}
+  </section>
+{% endblock %}

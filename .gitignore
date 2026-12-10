@@ -1,0 +1,9 @@
+.env
+.venv/
+.fixnest-university-demo/
+__pycache__/
+*.pyc
+db.sqlite3
+private_uploads/
+staticfiles/
+.pytest_cache/

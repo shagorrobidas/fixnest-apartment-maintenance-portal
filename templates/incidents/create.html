@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="panel narrow">
+    <a href="{% url 'detail' source.pk %}">← {{ source.reference }}</a>
+    <h1>একই সমস্যার রিপোর্ট যুক্ত করুন</h1>
+    <p><strong>{{ source.title }}</strong> · {{ source.unit }}</p>
+    <p>এই রিপোর্টের সঙ্গে একই ভবনের অন্তত একটি রিপোর্ট বেছে নিন। একই বিভাগ ও ব্লকের রিপোর্ট তালিকায় আগে দেখানো হয়েছে। নির্বাচিত সব রিপোর্টের দায়িত্ব একজন টেকনিশিয়ান পাবেন।</p>
+    {% if not form.fields.tickets.queryset.exists %}
+      <p>এই ভবনে যুক্ত করার মতো অন্য কোনো সক্রিয় রিপোর্ট নেই।</p>
+    {% elif not form.fields.assignee.queryset.exists %}
+      <p>দায়িত্ব দেওয়ার জন্য এই ভবনে একজন সক্রিয় টেকনিশিয়ান প্রয়োজন।</p>
+{% else %}<form method="post">{% csrf_token %}{{ form.as_p }}<button class="button">কাজ তৈরি ও দায়িত্ব দিন</button></form>{% endif %}
+  </section>
+{% endblock %}

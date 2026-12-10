@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}{{ site_copy.messages_inbox.messages_fixnest }}{% endblock %}
+{% block content %}
+  <div class="mailbox {% if inbox_view %}mailbox-inbox{% else %}mailbox-detail{% endif %}">
+    <header class="mailbox-heading">
+      <h1>{{ site_copy.messages_inbox.messages }}</h1>
+      <a class="button mail-new"
+         href="{% url 'compose_message' %}"><span aria-hidden="true">+</span> {{ site_copy.messages_inbox.new_message }}</a>
+    </header>
+    <div class="mailbox-frame">
+      <section class="mail-rail"
+               aria-label="{{ site_copy.messages_inbox.conversation_list }}">
+        <header class="mail-rail-heading">
+          <h2>{{ site_copy.messages_inbox.conversations }}</h2>
+          <span>{{ threads.paginator.count }}</span>
+        </header>
+        <div class="mail-threads">
+          {% for contact in threads %}
+            <a class="mail-thread"
+               href="{% url 'conversation' contact.pk %}?list={{ threads.number }}"
+               {% if contact.pk == person.pk %}aria-current="page"{% endif %}>
+              {% include 'messages/avatar.html' with contact=contact only %}
+              <div class="mail-thread-copy">
+                <div class="mail-thread-name">
+                  <strong>{{ contact }}</strong>
+                  <time datetime="{{ contact.last_sent|date:'c' }}"
+                        title="{{ contact.last_sent|date:'d M Y, H:i' }}">{{ contact.last_sent|date:"d M" }}</time>
+                </div>
+                <small>{% interface_label contact.get_role_display %}</small>
+                <div class="mail-preview">{% if contact.has_unread %}<span class="mail-dot" aria-label="{{ site_copy.messages_inbox.unread }}"></span>{% endif %}{% if contact.last_sender == user.pk %}{{ site_copy.messages_inbox.you }} {% endif %}{{ contact.preview }}</div>
+              </div>
+            </a>
+          {% empty %}
+            <div class="mail-empty">
+              <span class="mail-envelope" aria-hidden="true">✉</span>
+              <h3>{{ site_copy.messages_inbox.no_conversations_yet }}</h3>
+              <p>{{ site_copy.messages_inbox.your_sent_and_received_messages_will_appear_here }}</p>
+            </div>
+          {% endfor %}
+        </div>
+        {% if threads.has_other_pages %}
+          <nav class="mail-pages"
+               aria-label="{{ site_copy.messages_inbox.conversation_list_pages }}">
+            {% if threads.has_previous %}<a href="{% url 'inbox' %}?page={{ threads.previous_page_number }}">{{ site_copy.messages_inbox.previous }}</a>{% endif %}
+            <span>{{ threads.number }} / {{ threads.paginator.num_pages }}</span>
+            {% if threads.has_next %}<a href="{% url 'inbox' %}?page={{ threads.next_page_number }}">{{ site_copy.messages_inbox.next }}</a>{% endif %}
+          </nav>
+        {% endif %}
+      </section>
+      <section class="mail-pane"
+               aria-label="{% block pane_label %}{{ site_copy.messages_inbox.message_editor }}{% endblock %}">
+        <a class="mail-back"
+           href="{% url 'inbox' %}?page={{ threads.number }}">{{ site_copy.messages_inbox.all_messages }}</a>
+        {% block mail_content %}{% endblock %}
+      </section>
+    </div>
+  </div>
+{% endblock %}

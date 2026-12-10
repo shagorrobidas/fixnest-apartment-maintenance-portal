@@ -1,0 +1,43 @@
+<div class="scroll">
+  <table class="record-table" role="table">
+    <thead>
+      <tr>
+        <th>{{ site_copy.ticket_rows.request }}</th>
+        <th>{{ site_copy.ticket_rows.unit }}</th>
+        <th>{{ site_copy.ticket_rows.status }}</th>
+        <th>{{ site_copy.ticket_rows.priority }}</th>
+        <th>{{ site_copy.ticket_rows.due }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in rows %}
+        <tr>
+          <td data-label="{{ site_copy.ticket_rows.request }}">
+            <div class="cell-value"><a href="{% url 'detail' t.pk %}"><strong>{{ t.title }}</strong><small>{{ t.reference }} · {{ t.category }}</small></a>
+            </div>
+          </td>
+          <td data-label="{{ site_copy.ticket_rows.unit }}">
+            <div class="cell-value">{{ t.unit }}</div>
+          </td>
+          <td data-label="{{ site_copy.ticket_rows.status }}">
+            <div class="cell-value">
+              <span class="badge {{ t.status }}">{% interface_label t.get_status_display %}</span>
+            </div>
+          </td>
+          <td data-label="{{ site_copy.ticket_rows.priority }}">
+            <div class="cell-value">
+              <span class="badge {{ t.priority }}">{% interface_label t.get_priority_display %}</span>
+            </div>
+          </td>
+          <td data-label="{{ site_copy.ticket_rows.due }}">
+            <div class="cell-value">{{ t.due_at|date:"d M, H:i"|default:"—" }}</div>
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="5" class="empty">{{ site_copy.ticket_rows.no_requests_in_this_view }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

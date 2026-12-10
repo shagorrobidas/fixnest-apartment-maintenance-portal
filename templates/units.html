@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block content %}<span class="kicker">{{ site_copy.units.property_directory }}</span>
+<div class="section-head">
+  <h1>{{ site_copy.units.unit_occupancy }}</h1>
+  <a class="button" href="{% url 'unit_new' %}">{{ site_copy.units.add_unit }}</a>
+</div>
+<p class="muted">{{ site_copy.units.occupied_means_a_current_resident_is_registered_to_the_unit }}</p>
+<form class="filters panel" method="get">
+  <label>
+    {{ site_copy.units.search }}<input name="q"
+                                       value="{{ request.GET.q }}"
+                                       placeholder="{{ site_copy.units.unit_or_building }}">
+  </label>
+  <label>
+    {{ site_copy.units.building }}<select name="building">
+    <option value="">{{ site_copy.units.all_buildings }}</option>
+    {% for b in buildings %}
+      <option value="{{ b.pk }}"
+              {% if request.GET.building == b.pk|stringformat:"s" %}selected{% endif %}>{{ b }}</option>
+    {% endfor %}
+    </select>
+  </label>
+  <label>
+    {{ site_copy.units.floor }}<input name="floor" type="number" value="{{ request.GET.floor }}">
+  </label>
+  <label>
+    {{ site_copy.units.occupancy }}<select name="kind">
+    <option value="">{{ site_copy.units.all_units }}</option>
+    <option value="occupied" {% if kind == 'occupied' %}selected{% endif %}>{{ site_copy.units.occupied }}</option>
+    <option value="vacant" {% if kind == 'vacant' %}selected{% endif %}>{{ site_copy.units.vacant }}</option>
+    <option value="archived" {% if kind == 'archived' %}selected{% endif %}>{{ site_copy.units.archived }}</option>
+    </select>
+  </label>
+  <button class="button">{{ site_copy.units.filter }}</button>
+</form>
+<div class="panel flush scroll">
+  <table class="record-table" role="table">
+    <thead>
+      <tr>
+        <th>{{ site_copy.units.unit }}</th>
+        <th>{{ site_copy.units.floor }}</th>
+        <th>{{ site_copy.units.status }}</th>
+        <th>{{ site_copy.units.current_residents }}</th>
+        <th>{{ site_copy.units.actions }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in rows %}
+        <tr>
+          <td data-label="{{ site_copy.units.unit }}">
+            <div class="cell-value"><strong>{{ u.number }}</strong><small>{{ u.building }}{% if u.block %} · ব্লক {{ u.block }}{% endif %}</small>
+            </div>
+          </td>
+          <td data-label="{{ site_copy.units.floor }}">
+            <div class="cell-value">{{ u.floor }}</div>
+          </td>
+          <td data-label="{{ site_copy.units.status }}">
+            <div class="cell-value">{% if not u.active %}<span class="badge">{{ site_copy.units.archived }}</span>{% elif u.current_people %}<span class="badge closed">{{ site_copy.units.occupied }}</span>{% else %}<span class="badge assigned">{{ site_copy.units.vacant }}</span>{% endif %}</div>
+          </td>
+          <td data-label="{{ site_copy.units.current_residents }}">
+            <div class="cell-value">
+              {% for o in u.current_people %}
+                <div class="actions">{{ o.resident }}<form method="post" action="{% url 'move_out' o.pk %}">{% csrf_token %}<button class="text danger">{{ site_copy.units.move_out }}</button>
+                  </form>
+                </div>
+      {% empty %}—{% endfor %}</div>
+        </td>
+        <td data-label="{{ site_copy.units.actions }}">
+          <div class="cell-value">
+            <div class="actions">{% if u.active %}<a href="{% url 'unit_assign' u.pk %}">{{ site_copy.units.assign_transfer }}</a>{% endif %}<a href="{% url 'unit_edit' u.pk %}">{{ site_copy.units.edit }}</a>
+            </div>
+          </div>
+        </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="5" class="empty">{{ site_copy.units.no_matching_units }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% include 'paging.html' %}
+</div>
+{% endblock %}

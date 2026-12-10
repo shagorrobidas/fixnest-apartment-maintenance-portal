@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="bn">
+  <body style="margin:0;background:#f3f7f3;color:#13251f;font:16px/1.6 Arial,sans-serif">
+    <div style="max-width:560px;margin:24px auto;background:white;padding:28px;border-top:4px solid #146b50">
+      <strong style="color:#146b50">FixNest · ভবন ব্যবস্থাপনা</strong>
+      <h1 style="font-size:24px">আপনার অ্যাকাউন্টে প্রবেশ করুন</h1>
+      <p>প্রিয় {{ person }},</p>
+      <p>{{ manager }} আপনাকে {{ buildings }} ভবনের FixNest পোর্টালে প্রবেশের জন্য এই আমন্ত্রণ পাঠিয়েছেন। {{ intro }}</p>
+      <div style="background:#f3f7f3;padding:12px 16px">
+        <div>ইউজারনেম (UID) <strong dir="ltr">{{ person.username }}</strong></div>
+        <div>অস্থায়ী পাসওয়ার্ড <strong dir="ltr">{{ password }}</strong></div>
+      </div>
+      <p><a href="{{ login_url }}" style="display:inline-block;background:#146b50;color:white;padding:10px 18px;text-decoration:none;border-radius:4px">FixNest-এ লগইন করুন</a></p>
+      <p>বোতামটি ব্যবহার করা না গেলে এই ঠিকানাটি ব্রাউজারে খুলুন:<br><a href="{{ login_url }}" style="overflow-wrap:anywhere">{{ login_url }}</a></p>
+      <p>এই আমন্ত্রণটি অপ্রত্যাশিত হলে আপনার ভবন ব্যবস্থাপকের সঙ্গে যোগাযোগ করুন।</p>
+    </div>
+  </body>
+</html>

@@ -27,6 +27,8 @@ Open **Messages** in the sidebar to start or reply to a private conversation. Ma
 
 For the full local dataset, run `python manage.py seed_full_demo` on a fresh database after migrations or on the five-account demo above. This adds `demo-admin` with access to `/admin/`, examples of every ticket status, notifications, and before/after attachments. The command prints passwords when creating accounts. Reruns preserve existing passwords and skip existing sample tickets.
 
+For the university presentation dataset, run `python manage.py seed_university_demo` on a fresh, migrated local demo database or on either demo database above. A superuser can also select **Seed university demo data** on the local Django Admin homepage. The command adds fictional Mirpur and Uttara records, an overdue job, shared water-supply incidents, example identity paperwork, notices, messages, and rental listings with illustrated floor plans and sample viewing requests. It prints passwords for newly created accounts only. Use the existing `demo-manager`, `demo-tech`, and `demo-resident` accounts for the main walkthrough. Start with the Cedar Court water incident, then review the Maple Heights repair with independent resident decisions, and finish by managing the pending viewing request for A-201 on the public To-Let board.
+
 1. Resident: report an issue for the assigned unit, optionally attach a photo.
 2. Manager: filter for Submitted, set priority/deadline, assign a technician in that building. Show the Occupied/Vacant view.
 3. Technician: start the assigned job and mark it resolved with the work note and optional after photo.

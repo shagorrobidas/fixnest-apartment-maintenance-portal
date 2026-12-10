@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}<span class="kicker">{{ site_copy.notifications.inbox }}</span>
+<h1>{{ site_copy.notifications.notifications }}</h1>
+<div class="panel list">
+  {% for n in notices %}
+    <div class="section-head">
+      <div><strong>{% interface_label n.text %}</strong>{% if not n.read %} <span class="badge assigned">{{ site_copy.notifications.new }}</span>{% endif %}<small>{{ n.created_at|date:"d M Y, H:i" }}</small>
+      </div>
+      <form method="post"
+            action="{% url 'read_notice' n.pk %}">{% csrf_token %}<button class="text">{{ site_copy.notifications.open }}</button>
+      </form>
+    </div>
+  {% empty %}
+    <p>{{ site_copy.notifications.no_notifications_yet }}</p>
+  {% endfor %}
+</div>
+{% include 'paging.html' %}
+{% endblock %}

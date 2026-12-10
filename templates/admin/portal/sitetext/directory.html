@@ -1,0 +1,72 @@
+{% extends "admin/change_list.html" %}
+{% load static admin_urls %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet"
+                                             href="{% static 'admin-website-text.css' %}">{% endblock %}
+{% block content %}
+  {% with ui=site_copy.text_editor %}
+    <div class="copy-desk" lang="bn">
+      {% url 'admin:portal_sitetext_changelist' as home %}
+      {% if not browsing %}<a class="desk-back" href="{{ home }}">← {{ ui.back }}</a>{% endif %}
+      <header class="desk-heading">
+        <h1>{% if browsing %}{{ ui.title }}{% elif page_title %}{{ page_title }}{% elif cl.query %}{{ ui.results }}{% else %}{{ ui.changed_title }}{% endif %}</h1>
+        {% if browsing %}<p>{{ ui.intro }}</p>{% else %}<p>{{ cl.result_count }}{{ ui.total }}</p>{% endif %}
+      </header>
+      <form class="desk-search" method="get" action="{{ home }}">
+        {% if selected_section %}<input type="hidden" name="page_area" value="{{ selected_section }}">{% endif %}
+        <label for="phrase">{% if selected_section %}{{ ui.in_page }}{% else %}{{ ui.find_all }}{% endif %}</label>
+        <div class="desk-controls">
+          <input id="phrase"
+                 type="search"
+                 name="q"
+                 value="{{ cl.query }}"
+                 placeholder="{{ ui.example }}">
+          <label class="desk-check"><input type="checkbox"
+                                           name="modified"
+                                           value="1"{% if modified %} checked{% endif %}> {{ ui.changed_only }}</label>
+          <button class="desk-button">{{ ui.search }}</button>
+        </div>
+      </form>
+      {% if browsing %}
+        <h2>{{ ui.choose }}</h2>
+        {% for group, pages in groups %}
+          <details class="desk-group"{% if forloop.first %} open{% endif %}>
+            <summary>{{ group }}</summary>
+            <ul>
+              {% for section, name, total in pages %}
+                <li><a href="{% querystring page_area=section p=None q=None %}"><strong>{{ name }}</strong><small>{{ total }}{{ ui.total }}</small><span aria-hidden="true">→</span></a></li>
+              {% endfor %}
+            </ul>
+          </details>
+        {% endfor %}
+      {% else %}
+        {% if entries %}
+          <h2>{{ ui.current }}</h2>
+          <ul class="desk-results">
+            {% for obj, area in entries %}
+              {% url 'admin:portal_sitetext_change' obj.pk as edit_url %}
+              <li>
+                <div>
+                  <small>{% if not selected_section %}{{ area }} · {% endif %}{% if obj.replacement %}{{ ui.modified }}{% else %}{{ ui.default_status }}{% endif %}</small>
+                  <p>{{ obj.replacement|default:obj.original }}</p>
+                  {% if obj.replacement %}<small>{{ ui.original }}: {{ obj.original }}</small>{% endif %}
+                </div>
+                <a href="{% add_preserved_filters edit_url %}"
+                   aria-label="{{ ui.edit }}: {{ obj.replacement|default:obj.original }}">{{ ui.edit }} <span aria-hidden="true">↗</span></a>
+              </li>
+            {% endfor %}
+          </ul>
+          {% if cl.paginator.num_pages > 1 %}
+            <nav class="desk-pages" aria-label="{{ ui.page_paging }}">
+              {% if cl.page_num > 1 %}<a href="{% querystring p=cl.page_num|add:'-1' %}">← {{ ui.previous }}</a>{% endif %}
+              <span>{{ cl.page_num }} / {{ cl.paginator.num_pages }}</span>
+              {% if cl.page_num < cl.paginator.num_pages %}<a href="{% querystring p=cl.page_num|add:'1' %}">{{ ui.next }} →</a>{% endif %}
+            </nav>
+          {% endif %}
+        {% else %}
+          <p class="desk-empty">{{ ui.no_match }}. <a href="{{ home }}{% if selected_section %}?page_area={{ selected_section|urlencode }}{% endif %}">{{ ui.reset }}</a></p>
+        {% endif %}
+      {% endif %}
+    </div>
+  {% endwith %}
+{% endblock %}
+{% block footer %}{% endblock %}

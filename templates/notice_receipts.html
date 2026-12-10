@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+  <a class="back" href="{% url 'dashboard' %}">{{ site_copy.form.back_to_overview }}</a>
+  <section class="panel">
+    <h1>পড়ার স্বীকৃতি</h1>
+    <h2>{{ notice.title }}</h2>
+    <ul>{% for person in people %}<li>{{ person }} · {{ person.email }} — {% if person.confirmed %}স্বীকৃতি দিয়েছেন{% else %}অপেক্ষমাণ{% endif %}</li>{% endfor %}</ul>
+  </section>
+{% endblock %}

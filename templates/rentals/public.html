@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{% block title %}{{ site_copy.rentals_public.apartments_to_let_fixnest }}{% endblock %}</title>
+    <meta name="description"
+          content="{% block description %}{{ site_copy.rentals_public.find_available_apartments_at_fixnest_housing_society_compare_mon }}{% endblock %}">
+    {% if preview %}<meta name="robots" content="noindex, nofollow">{% endif %}
+    <link rel="stylesheet" href="{% static 'fixnest.css' %}">
+    <link rel="stylesheet" href="{% static 'rental-public.css' %}">
+  </head>
+  <body class="rental-public">
+    <a class="skip" href="#main">{{ site_copy.rentals_public.skip_to_content }}</a>
+    <header class="public-nav" id="top"><div><a href="{% url 'rental_board' %}" class="public-wordmark"><span aria-hidden="true">⌂</span> {{ site_copy.rentals_public.fixnest }}</a>
+      <nav aria-label="{{ site_copy.rentals_public.main_navigation }}">
+        <a href="{% url 'rental_board' %}#listings">{{ site_copy.rentals_public.apartments }}</a>
+        <a href="{% url 'rental_guide' %}">{{ site_copy.rentals_public.rental_guide }}</a>
+        <a href="{% url 'rental_contacts' %}">{{ site_copy.rentals_public.contact_us }}</a>
+        {% include 'rentals/account_links.html' %}
+      </nav>
+      </div>
+    </header>
+    <main id="main">
+      {% for message in messages %}
+        <p class="message" role="status">{% interface_label message %}</p>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="society-footer">
+      <div class="footer-inner">
+        <div class="footer-main">
+          <a href="{% url 'rental_board' %}"
+             class="public-wordmark"><span aria-hidden="true">⌂</span> {{ site_copy.rentals_public.fixnest }}</a>
+          <nav aria-label="{{ site_copy.rentals_public.footer_navigation }}">
+            <a href="{% url 'rental_board' %}#listings">{{ site_copy.rentals_public.browse_apartments }}</a>
+            <a href="{% url 'rental_guide' %}#about">{{ site_copy.rentals_public.about_fixnest }}</a>
+            <a href="{% url 'rental_guide' %}#faq">{{ site_copy.rentals_public.faqs }}</a>
+            <a href="{% url 'rental_guide' %}#privacy">{{ site_copy.rentals_public.viewing_privacy }}</a>
+            <a href="{% url 'rental_contacts' %}">{{ site_copy.rentals_public.contact_us }}</a>
+            {% include 'rentals/account_links.html' %}
+          </nav>
+        </div>
+        <div class="footer-end">
+          <small>© {% now 'Y' %} {{ site_copy.rentals_public.fixnest_housing_society }}</small>
+          <a href="#top">{{ site_copy.rentals_public.back_to_top }} <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

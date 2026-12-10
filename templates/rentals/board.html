@@ -1,0 +1,99 @@
+{% extends 'rentals/public.html' %}
+{% block content %}
+  {% form_wording filters %}
+  <header class="property-hero">
+    <p>{{ site_copy.rentals_board.fixnest_housing_society }}</p>
+    <h1>
+      {{ site_copy.rentals_board.apartments }}
+      <br>
+      <em>{{ site_copy.rentals_board.to_let }}</em>
+    </h1>
+    <a class="browse-link"
+       href="#listings">{{ site_copy.rentals_board.explore_listings }} <span aria-hidden="true">↓</span></a>
+  </header>
+  <form class="public-filters"
+        method="get"
+        action="{% url 'rental_board' %}#listings"
+        role="search"
+        aria-label="{{ site_copy.rentals_board.find_an_apartment }}">
+    {% if sort != 'newest' %}<input type="hidden" name="sort" value="{{ sort }}">{% endif %}
+    {% for field in filters %}
+      <div class="filter-field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+    {% endfor %}
+    <button class="button search-button"
+            type="submit"><span class="search-icon"
+                                aria-hidden="true"></span>{{ site_copy.rentals_board.search }}</button>
+  </form>
+  <section id="listings" aria-labelledby="listings-title">
+    <header class="board-heading">
+      <h2 id="listings-title">{{ site_copy.rentals_board.available_apartments }}</h2>
+      <div><span>{{ page_obj.paginator.count }} {% if page_obj.paginator.count == 1 %}{{ site_copy.rentals_board.listing }}{% else %}{{ site_copy.rentals_board.listings }}{% endif %}</span>
+        {% if has_filters %}<a href="{% url 'rental_board' %}{% if sort != 'newest' %}?sort={{ sort }}{% endif %}#listings">{{ site_copy.rentals_board.clear_filters }}</a>{% endif %}
+      </div>
+    </header>
+    <nav class="listing-sort"
+         aria-label="{{ site_copy.rentals_board.sort_apartments }}">
+      <span>{{ site_copy.rentals_board.sort_by }}</span>
+      <a href="{% querystring sort=None page=None %}#listings"
+         {% if sort == 'newest' %}aria-current="true"{% endif %}>{{ site_copy.rentals_board.newest }}</a>
+      <a href="{% querystring sort='rent' page=None %}#listings"
+         {% if sort == 'rent' %}aria-current="true"{% endif %}>{{ site_copy.rentals_board.lowest_rent }}</a>
+      <a href="{% querystring sort='available' page=None %}#listings"
+         {% if sort == 'available' %}aria-current="true"{% endif %}>{{ site_copy.rentals_board.earliest_move_in }}</a>
+    </nav>
+    <div class="listing-grid">
+      {% for listing in page_obj %}
+        <a class="listing-card" href="{% url 'rental_detail' listing.pk %}">
+          <div class="listing-image">
+            {% if listing.cover %}
+              <img src="{% url 'rental_media' listing.pk 'photo' %}"
+                   alt=""
+                   loading="lazy">
+            {% else %}
+              {% with photo=listing.gallery.all.0 %}
+                {% if photo %}
+                  <img src="{% url 'rental_gallery' listing.pk photo.pk %}"
+                       alt=""
+                       loading="lazy">
+              {% else %}<span class="listing-placeholder">{{ site_copy.rentals_board.unit }} {{ listing.unit.number }}</span>{% endif %}
+            {% endwith %}
+          {% endif %}
+        </div>
+        <div class="listing-info">
+          <p class="listing-location">{{ listing.unit.building }} <span>·</span> {{ site_copy.rentals_board.floor }} {{ listing.unit.floor }}</p>
+          <h3>{{ listing.title }}</h3>
+          <ul class="listing-facts"
+              aria-label="{{ site_copy.rentals_board.apartment_details }}">
+            <li>{{ listing.bedrooms }} {{ site_copy.rentals_board.bed }}</li>
+            <li>{{ listing.bathrooms }} {{ site_copy.rentals_board.bath }}</li>
+            <li>{{ listing.area_sqft|floatformat:"0g" }} {{ site_copy.rentals_board.sq_ft }}</li>
+          </ul>
+          <div class="listing-rent">
+            <div>
+              <strong>৳{{ listing.monthly_total|floatformat:"0g" }}</strong> {{ site_copy.rentals_board.month }}<small>{{ site_copy.rentals_board.including_service_charge }}</small>
+            </div>
+            <span class="listing-arrow" aria-hidden="true">↗</span>
+          </div>
+          <small class="listing-date">{{ site_copy.rentals_board.available }} {{ listing.available_from|date:"j M Y" }}</small>
+        </div>
+        </a>
+      {% empty %}
+        <div class="public-empty">
+          <h3>{% if has_filters %}{{ site_copy.rentals_board.no_matching_apartments }}{% else %}{{ site_copy.rentals_board.no_apartments_listed_yet }}{% endif %}</h3>
+          {% if has_filters %}<a href="{% url 'rental_board' %}#listings">{{ site_copy.rentals_board.show_all_listings }}</a>{% elif user.role == 'manager' %}<a href="{% url 'rental_new' %}">{{ site_copy.rentals_board.post_a_vacant_apartment }}</a>{% else %}
+            <p>{{ site_copy.rentals_board.new_listings_will_appear_here_when_a_manager_publishes_a_vacant_ }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+    {% include 'paging.html' %}
+  </section>
+  <aside class="guide-invite"
+         aria-label="{{ site_copy.rentals_board.rental_help }}">
+    <div>
+      <h2>{{ site_copy.rentals_board.planning_a_viewing }}</h2>
+      <p>{{ site_copy.rentals_board.check_the_rent_breakdown_and_find_out_how_to_arrange_a_visit }}</p>
+    </div>
+    <a href="{% url 'rental_guide' %}">{{ site_copy.rentals_board.read_the_rental_guide }} <span aria-hidden="true">→</span></a>
+  </aside>
+{% endblock %}

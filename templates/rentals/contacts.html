@@ -1,0 +1,69 @@
+{% extends 'rentals/public.html' %}
+{% block title %}{{ site_copy.rentals_contacts.contact_us_fixnest }}{% endblock %}
+{% block description %}{{ site_copy.rentals_contacts.send_an_enquiry_to_fixnest_housing_society_or_arrange_a_visit_wi }}{% endblock %}
+{% block content %}
+  {% form_wording enquiry_form %}
+  <div class="contact-intro">
+    <header class="contact-welcome">
+      <h1>{{ site_copy.rentals_contacts.contact_us }}</h1>
+      <p>{{ site_copy.rentals_contacts.have_a_question_about_fixnest_send_a_message_to_the_society_admi }}</p>
+      <a href="#viewing-contacts">{{ site_copy.rentals_contacts.find_a_viewing_contact }} <span aria-hidden="true">↓</span></a>
+    </header>
+    <section class="contact-form-panel" aria-labelledby="enquiry-title">
+      <h2 id="enquiry-title">{{ site_copy.rentals_contacts.general_enquiries }}</h2>
+      <form id="enquiry"
+            method="post"
+            action="{% url 'rental_contacts' %}#enquiry">
+        {% csrf_token %}{{ enquiry_form.non_field_errors }}
+        {% for field in enquiry_form %}
+          <div class="contact-field{% if field.name == 'message' %} contact-message{% endif %}">
+            {{ field.label_tag }}{{ field }}{{ field.errors }}
+          </div>
+        {% endfor %}
+        <button class="button">{{ site_copy.rentals_contacts.send_message }}</button>
+      </form>
+    </section>
+  </div>
+  <section id="viewing-contacts" aria-labelledby="contacts-title">
+    <header class="board-heading">
+      <h2 id="contacts-title">{{ site_copy.rentals_contacts.apartment_viewings }}</h2>
+    </header>
+    <div class="contact-grid">
+      {% for listing in page_obj %}
+        <article class="contact-card">
+          <p class="listing-location">{{ listing.unit.building }} {{ site_copy.rentals_contacts.unit }} {{ listing.unit.number }}</p>
+          <h3><a href="{% url 'rental_detail' listing.pk %}">{{ listing.title }}</a>
+          </h3>
+          <dl>
+            <div>
+              <dt>{{ site_copy.rentals_contacts.viewing_contact }}</dt>
+              <dd>
+                {{ listing.contact_name }}
+              </dd>
+            </div>
+            {% if listing.viewing_hours %}
+              <div>
+                <dt>{{ site_copy.rentals_contacts.viewing_hours }}</dt>
+                <dd>
+                  {{ listing.viewing_hours }}
+                </dd>
+              </div>
+            {% endif %}
+          </dl>
+          <div class="contact-actions">
+            {% if listing.viewing_phone_uri %}<a href="{{ listing.viewing_phone_uri }}">{{ site_copy.rentals_contacts.call }} {{ listing.contact_phone }}</a>{% endif %}
+            <a class="button"
+               href="{% url 'rental_detail' listing.pk %}#viewing">{{ site_copy.rentals_contacts.request_a_visit }}</a>
+          </div>
+        </article>
+      {% empty %}
+        <div class="public-empty">
+          <h2>{{ site_copy.rentals_contacts.no_apartments_available_for_viewing }}</h2>
+          <p>{{ site_copy.rentals_contacts.viewing_contacts_appear_here_when_a_manager_publishes_an_apartme }}</p>
+          <a href="{% url 'rental_guide' %}">{{ site_copy.rentals_contacts.read_the_rental_guide }}</a>
+        </div>
+      {% endfor %}
+    </div>
+    {% include 'paging.html' %}
+  </section>
+{% endblock %}

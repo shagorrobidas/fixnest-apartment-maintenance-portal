@@ -1,0 +1,15 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+  <div class="flex flex-col items-start gap-4">
+    {% if seed_error %}
+      <p role="alert">{{ seed_error }}</p>
+    {% else %}
+      <p>University demo data is ready.</p>
+    {% endif %}
+    {% if seed_output %}
+      <pre class="max-w-full overflow-auto rounded-default border p-4">{{ seed_output }}</pre>
+    {% endif %}
+    <a class="text-primary-600 dark:text-primary-400 underline"
+       href="{% url 'admin:index' %}">Back to admin</a>
+  </div>
+{% endblock %}
