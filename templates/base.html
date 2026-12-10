@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}{{ site_copy.base.fixnest }}{% endblock %}</title><link rel="stylesheet" href="{% static 'fixnest.css' %}">{% block extra_head %}
+  {% endblock %}
+</head>
+<body>
+  <a class="skip" href="#main">{{ site_copy.base.skip_to_content }}</a>
+  {% if user.is_authenticated %}
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-top"><a class="brand" href="{% url 'dashboard' %}"><span class="logo">⌂</span><span>{{ site_copy.base.fixnest }}<small>{{ site_copy.base.property_care }}</small></span></a>
+          <button type="button"
+                  class="menu-toggle"
+                  aria-expanded="true"
+                  aria-controls="workspace-menu"
+                  hidden>{{ site_copy.base.menu }}</button>
+        </div>
+        <div class="sidebar-body" id="workspace-menu">
+          <div class="navlabel">{{ site_copy.base.workspace }}</div>
+          <nav aria-label="{{ site_copy.base.primary }}">
+            <a href="{% url 'dashboard' %}">{{ site_copy.base.overview }}</a><a href="{% url 'tickets' %}">▤ &nbsp; {% if user.role == 'technician' %}{{ site_copy.base.work_queue }}{% elif user.role == 'resident' %}{{ site_copy.base.my_requests }}{% else %}{{ site_copy.base.all_tickets }}{% endif %}</a>
+            {% if user.role == 'manager' %}<a href="{% url 'units' %}">{{ site_copy.base.buildings_units }}</a><a href="{% url 'people' %}">{{ site_copy.base.people }}</a><a href="{% url 'reports' %}">{{ site_copy.base.reports }}</a>{% endif %}
+            <a href="{% url 'rental_board' %}">{{ site_copy.base.to_let }}</a>
+            <a href="{% url 'my_profile' %}">{{ site_copy.base.my_profile }} {% if pending_document_count %}<span class="count">{{ pending_document_count }} {{ site_copy.base.pending }}</span>{% endif %}</a>
+            <a href="{% url 'inbox' %}">{{ site_copy.base.messages }} {% if unread_message_count %}<span class="count">{{ unread_message_count }} {{ site_copy.base.unread }}</span>{% endif %}</a>
+            <a href="{% url 'notifications' %}">{{ site_copy.base.notifications }} {% if notice_count %}<span class="count">{{ notice_count }}</span>{% endif %}</a>
+          </nav>
+          <div class="profile">
+            <a class="sidebar-account"
+               href="{% url 'my_profile' %}"
+               aria-label="{{ site_copy.base.my_profile_alt }} {{ user }}">
+              <span class="sidebar-avatar" aria-hidden="true">
+                {% if user.person_profile.portrait %}
+                  <img src="{% url 'my_profile_image' 'portrait' %}" alt="">
+  {% else %}{{ user.first_name|default:user.username|first|upper }}{{ user.last_name|first|upper }}{% endif %}
+    </span>
+    <span><strong>{{ user }}</strong><small>{% interface_label user.get_role_display %}</small></span>
+    </a>
+    <div class="profile-actions"><a href="{% url 'password_change' %}">{{ site_copy.base.password }}</a>
+      <form method="post"
+            action="{% url 'logout' %}">{% csrf_token %}<button class="text">{{ site_copy.base.sign_out }}</button>
+      </form>
+    </div>
+    </div>
+    </div>
+    </aside>
+    <script defer src="{% static 'navigation.js' %}"></script>
+    <div class="workspace">
+      <header><span>{{ site_copy.base.fixnest_alt }} {% interface_label user.get_role_display as display_label %}{{ display_label|upper }} {{ site_copy.base.workspace }}</span>{% if user.role == 'resident' %}<a class="button" href="{% url 'new_ticket' %}">{{ site_copy.base.report_a_problem }}</a>{% endif %}</header>
+  {% else %}
+    <div class="guest">
+  {% endif %}
+  <main id="main">
+    {% for message in messages %}
+      <div role="status" class="message {{ message.tags }}">{% interface_label message %}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  {% if user.is_authenticated %}
+    <footer>
+      {{ site_copy.base.fixnest_apartment_maintenance_portal }}
+    </footer>
+    </div>
+    </div>
+  {% else %}
+    </div>
+  {% endif %}
+</body>
+</html>

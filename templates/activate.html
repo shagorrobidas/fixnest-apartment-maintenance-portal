@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+  {% form_wording form %}
+  <section class="panel narrow">
+    <h1>{{ site_copy.activate.set_your_password }}</h1>
+    {% if validlink %}
+      <form method="post">{% csrf_token %}{{ form.as_p }}<button class="button">{{ site_copy.activate.activate_account }}</button>
+      </form>
+    {% else %}
+      <p>{{ site_copy.activate.this_invitation_expired_or_has_already_been_used_ask_your_manage }}</p>
+      <a href="{% url 'login' %}">{{ site_copy.activate.return_to_sign_in }}</a>{% endif %}</section>
+{% endblock %}
