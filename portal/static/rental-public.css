@@ -9,7 +9,7 @@
   background: #fff;
 }
 
-.public-nav>div,
+.public-nav > div,
 .rental-public main,
 .footer-inner {
   width: min(100%, 84rem);
@@ -21,7 +21,7 @@
   padding-block: clamp(1rem, 2vw, 1.75rem) 3rem;
 }
 
-.public-nav>div,
+.public-nav > div,
 .public-nav nav,
 .viewing-strip {
   display: flex;
@@ -31,7 +31,7 @@
   flex-wrap: wrap;
 }
 
-.public-nav>div {
+.public-nav > div {
   min-height: 4.5rem;
   padding-block: .65rem;
 }
@@ -259,7 +259,7 @@
 }
 
 .board-heading,
-.board-heading>div,
+.board-heading > div,
 .listing-rent {
   display: flex;
   justify-content: space-between;
@@ -279,7 +279,7 @@
   margin: 0;
 }
 
-.board-heading>div {
+.board-heading > div {
   font-size: .86rem;
   color: #4c5e50;
 }
@@ -474,7 +474,7 @@
     flex-direction: column;
   }
 
-  .public-nav>div,
+  .public-nav > div,
   .public-nav nav {
     gap: .65rem;
   }
@@ -602,7 +602,7 @@
   scroll-margin-top: 1rem;
 }
 
-.guide-copy section+section {
+.guide-copy section + section {
   border-top: 1px solid var(--line);
   padding-top: 1.5rem;
   margin-top: 1.5rem;
