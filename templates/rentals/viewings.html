@@ -1,21 +1,26 @@
 {% extends 'base.html' %}
 {% block title %}{{ site_copy.rentals_viewings.viewing_requests_fixnest }}{% endblock %}
-{% block content %}<a class="back" href="{% url 'rental_manage' %}">{{ site_copy.rentals_viewings.manage_listings }}</a>
-<h1>{{ site_copy.rentals_viewings.viewing_requests }}</h1>
-<p>{{ listing.title }} · {{ listing.unit }}</p>
-<div class="panel list">
-  {% for visit in page_obj %}
-    <div>
-      <strong>{{ visit.name }}</strong> · <a href="tel:{{ visit.phone }}">{{ visit.phone }}</a>
-      <p>{{ visit.preferred_at|date:"j M Y, H:i" }} {{ site_copy.rentals_viewings.dhaka }} {% interface_label visit.get_status_display %}</p>
-      {% if visit.status == 'pending' %}
-        <form class="actions" method="post">{% csrf_token %}<input type="hidden" name="visit" value="{{ visit.pk }}"><button class="button" name="status" value="confirmed">{{ site_copy.rentals_viewings.confirm }}</button><button class="text" name="status" value="declined">{{ site_copy.rentals_viewings.decline }}</button>
-        </form>
-      {% endif %}
-    </div>
-  {% empty %}
-    <p>{{ site_copy.rentals_viewings.no_viewing_requests_yet }}</p>
-  {% endfor %}
-</div>
-{% include 'paging.html' %}
+{% block content %}
+  <a class="back" href="{% url 'rental_manage' %}">{{ site_copy.rentals_viewings.manage_listings }}</a>
+  <h1>{{ site_copy.rentals_viewings.viewing_requests }}</h1>
+  <p>{{ listing.title }} · {{ listing.unit }}</p>
+  <div class="panel list">
+    {% for visit in page_obj %}
+      <div>
+        <strong>{{ visit.name }}</strong> · <a href="tel:{{ visit.phone }}">{{ visit.phone }}</a>
+        <p>{{ visit.preferred_at|date:"j M Y, H:i" }} {{ site_copy.rentals_viewings.dhaka }} {% interface_label visit.get_status_display %}</p>
+        {% if visit.status == 'pending' %}
+          <form class="actions" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="visit" value="{{ visit.pk }}">
+            <button class="button" name="status" value="confirmed">{{ site_copy.rentals_viewings.confirm }}</button>
+            <button class="text" name="status" value="declined">{{ site_copy.rentals_viewings.decline }}</button>
+          </form>
+        {% endif %}
+      </div>
+    {% empty %}
+      <p>{{ site_copy.rentals_viewings.no_viewing_requests_yet }}</p>
+    {% endfor %}
+  </div>
+  {% include 'paging.html' %}
 {% endblock %}

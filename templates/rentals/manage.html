@@ -11,18 +11,31 @@
       <div class="section-head">
         <div>
           <h2>{{ listing.title|default:site_copy.rentals_manage.untitled_draft }}</h2>
-          <small>{{ listing.unit }} · {% if listing.monthly_total %}৳{{ listing.monthly_total }} {{ site_copy.rentals_manage.month }}{% else %}{{ site_copy.rentals_manage.rent_pending }}{% endif %}</small><a href="{% url 'rental_viewings' listing.pk %}">{{ site_copy.rentals_manage.viewing_requests }}</a>
+          <small>{{ listing.unit }} · {% if listing.monthly_total %}৳{{ listing.monthly_total }} {{ site_copy.rentals_manage.month }}{% else %}{{ site_copy.rentals_manage.rent_pending }}{% endif %}</small>
+          <a href="{% url 'rental_viewings' listing.pk %}">{{ site_copy.rentals_manage.viewing_requests }}</a>
         </div>
         {% if listing.published %}
-          <div class="actions">{% if listing.is_listed %}<a href="{% url 'rental_detail' listing.pk %}">{{ site_copy.rentals_manage.view }}</a><a href="{% url 'rental_edit' listing.pk %}">{{ site_copy.rentals_manage.edit }}</a>{% else %}<span class="badge">{{ site_copy.rentals_manage.unit_unavailable }}</span>{% endif %}
-            <form method="post"
-                  action="{% url 'rental_withdraw' listing.pk %}">{% csrf_token %}<button class="text danger">{{ site_copy.rentals_manage.withdraw }}</button>
+          <div class="actions">
+            {% if listing.is_listed %}
+              <a href="{% url 'rental_detail' listing.pk %}">{{ site_copy.rentals_manage.view }}</a>
+              <a href="{% url 'rental_edit' listing.pk %}">{{ site_copy.rentals_manage.edit }}</a>
+            {% else %}
+              <span class="badge">{{ site_copy.rentals_manage.unit_unavailable }}</span>
+            {% endif %}
+            <form method="post" action="{% url 'rental_withdraw' listing.pk %}">
+              {% csrf_token %}
+              <button class="text danger">{{ site_copy.rentals_manage.withdraw }}</button>
             </form>
           </div>
         {% elif listing.draft %}
-          <div class="actions"><span class="badge">{{ site_copy.rentals_manage.draft }}</span><a href="{% url 'rental_preview' listing.pk %}">{{ site_copy.rentals_manage.preview }}</a><a href="{% url 'rental_edit' listing.pk %}">{{ site_copy.rentals_manage.continue_editing }}</a>
+          <div class="actions">
+            <span class="badge">{{ site_copy.rentals_manage.draft }}</span>
+            <a href="{% url 'rental_preview' listing.pk %}">{{ site_copy.rentals_manage.preview }}</a>
+            <a href="{% url 'rental_edit' listing.pk %}">{{ site_copy.rentals_manage.continue_editing }}</a>
           </div>
-    {% else %}<span class="badge">{{ site_copy.rentals_manage.withdrawn }}</span>{% endif %}
+        {% else %}
+          <span class="badge">{{ site_copy.rentals_manage.withdrawn }}</span>
+        {% endif %}
       </div>
     {% empty %}
       <p>{{ site_copy.rentals_manage.no_listings_for_your_buildings_yet }}</p>
